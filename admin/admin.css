@@ -59,6 +59,12 @@ fieldset.estado legend{font-size:.9rem;font-weight:600;color:var(--white);margin
 .radio input,.check input{width:18px;height:18px;min-height:0;accent-color:var(--accent)}
 .radio:has(input:checked){border-color:var(--accent);color:var(--accent)}
 .checks{display:flex;gap:10px;flex-wrap:wrap}
+.pairs{display:grid;gap:12px}
+.pairs:empty{display:none}
+.pair{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:start;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pair>.btn{align-self:end}
+.pair:last-child{border-bottom:0;padding-bottom:0}
+.media-box .add{justify-self:start}
 
 .media-box{border:1px dashed var(--line);border-radius:10px;padding:14px;display:grid;gap:10px}
 .media-box.slim{align-content:start}
@@ -89,6 +95,8 @@ fieldset.estado legend{font-size:.9rem;font-weight:600;color:var(--white);margin
   .row .th{width:84px}
   .row .acts{grid-column:1/-1;justify-content:flex-start}
   .row2{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+  .pair .btn{justify-self:start}
   .top{padding:10px 16px}
   .main{padding:24px 16px 64px}
 }

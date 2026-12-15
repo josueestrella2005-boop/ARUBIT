@@ -182,6 +182,7 @@
     return {
       nombre: "", categoria: "", estado: "prototipo", resumen: "", descripcion: "", funciones: [],
       imagen: "", galeria: [], demoUrl: "", videoUrl: "", documento: "", precio: "",
+      publico: "", plataformas: [], tecnologias: [], lanzamiento: "", beneficios: [], faq: [],
       destacado: false, publicado: true,
     };
   }
@@ -192,10 +193,15 @@
     state.draft = JSON.parse(JSON.stringify(source));
     const d = state.draft;
     $("#edit-title").textContent = index >= 0 ? `Editar «${d.nombre}»` : "Nuevo software";
-    for (const name of ["nombre", "categoria", "resumen", "descripcion", "demoUrl", "videoUrl", "precio"]) {
+    for (const name of ["nombre", "categoria", "resumen", "descripcion", "demoUrl", "videoUrl", "precio", "publico", "lanzamiento"]) {
       formEdit.elements[name].value = d[name] || "";
     }
     formEdit.elements.funciones.value = (d.funciones || []).join("\n");
+    formEdit.elements.plataformas.value = (d.plataformas || []).join(", ");
+    formEdit.elements.tecnologias.value = (d.tecnologias || []).join(", ");
+    d.beneficios = Array.isArray(d.beneficios) ? d.beneficios : [];
+    d.faq = Array.isArray(d.faq) ? d.faq : [];
+    renderPairs();
     $$('input[name="estado"]', formEdit).forEach((r) => (r.checked = r.value === d.estado));
     formEdit.elements.publicado.checked = d.publicado !== false;
     formEdit.elements.destacado.checked = !!d.destacado;
@@ -203,6 +209,61 @@
     renderMedia();
     dlgEdit.showModal();
     formEdit.elements.nombre.focus();
+  }
+
+  function commaList(value) {
+    return value.split(",").map((s) => s.trim()).filter(Boolean);
+  }
+
+  // Listas de pares (beneficios y preguntas): cada fila escribe directo en el borrador.
+  const PAIRS = {
+    beneficios: { a: "titulo", b: "texto", la: "Título", lb: "Explicación", ma: 60, mb: 240, max: 8, item: "beneficio" },
+    faq: { a: "pregunta", b: "respuesta", la: "Pregunta", lb: "Respuesta", ma: 160, mb: 600, max: 12, item: "pregunta" },
+  };
+
+  function renderPairs() {
+    for (const [key, cfg] of Object.entries(PAIRS)) {
+      const list = state.draft[key];
+      const box = $("#" + key);
+      box.textContent = "";
+      list.forEach((pair, i) => {
+        const row = el("div", "pair");
+        const la = el("label", null, `${cfg.la} ${i + 1}`);
+        const ia = document.createElement("input");
+        ia.maxLength = cfg.ma;
+        ia.value = pair[cfg.a] || "";
+        ia.addEventListener("input", () => (pair[cfg.a] = ia.value));
+        la.appendChild(ia);
+        const lb = el("label", null, cfg.lb);
+        const ib = document.createElement("textarea");
+        ib.rows = 2;
+        ib.maxLength = cfg.mb;
+        ib.value = pair[cfg.b] || "";
+        ib.addEventListener("input", () => (pair[cfg.b] = ib.value));
+        lb.appendChild(ib);
+        const x = el("button", "btn ghost sm", "Quitar");
+        x.type = "button";
+        x.setAttribute("aria-label", `Quitar ${cfg.item} ${i + 1}`);
+        x.addEventListener("click", () => {
+          list.splice(i, 1);
+          renderPairs();
+        });
+        row.append(la, lb, x);
+        box.appendChild(row);
+      });
+      $("#add-" + key).disabled = list.length >= cfg.max;
+    }
+  }
+
+  for (const [key, cfg] of Object.entries(PAIRS)) {
+    $("#add-" + key).addEventListener("click", () => {
+      const list = state.draft[key];
+      if (list.length >= cfg.max) return;
+      list.push({ [cfg.a]: "", [cfg.b]: "" });
+      renderPairs();
+      const inputs = $$(".pair input", $("#" + key));
+      inputs[inputs.length - 1].focus();
+    });
   }
 
   function renderMedia() {
@@ -287,10 +348,18 @@
     clearErrors();
     const f = formEdit.elements;
     const d = state.draft;
-    for (const name of ["nombre", "categoria", "resumen", "descripcion", "demoUrl", "videoUrl", "precio"]) {
+    for (const name of ["nombre", "categoria", "resumen", "descripcion", "demoUrl", "videoUrl", "precio", "publico", "lanzamiento"]) {
       d[name] = f[name].value.trim();
     }
     d.funciones = f.funciones.value.split("\n").map((s) => s.trim()).filter(Boolean);
+    d.plataformas = commaList(f.plataformas.value);
+    d.tecnologias = commaList(f.tecnologias.value);
+    d.beneficios = d.beneficios
+      .map((p) => ({ titulo: (p.titulo || "").trim(), texto: (p.texto || "").trim() }))
+      .filter((p) => p.titulo || p.texto);
+    d.faq = d.faq
+      .map((p) => ({ pregunta: (p.pregunta || "").trim(), respuesta: (p.respuesta || "").trim() }))
+      .filter((p) => p.pregunta || p.respuesta);
     d.estado = (formEdit.querySelector('input[name="estado"]:checked') || {}).value || "prototipo";
     d.publicado = f.publicado.checked;
     d.destacado = f.destacado.checked;

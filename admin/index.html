@@ -82,6 +82,23 @@
         <label>Resumen corto * <small>(se ve en la tarjeta)</small><input name="resumen" required maxlength="200"></label>
         <label>Descripción completa<textarea name="descripcion" rows="4" maxlength="3000"></textarea></label>
         <label>Funciones <small>(una por línea)</small><textarea name="funciones" rows="4"></textarea></label>
+        <label>¿Para quién es? <small>(tipo de negocio o cliente)</small><textarea name="publico" rows="2" maxlength="300" placeholder="Ej.: Tiendas, ferreterías y cafeterías que necesitan facturar"></textarea></label>
+        <div class="row2">
+          <label>Plataformas <small>(separadas por coma)</small><input name="plataformas" maxlength="300" placeholder="Web, Celular, Tablet"></label>
+          <label>Tecnologías o etiquetas <small>(separadas por coma)</small><input name="tecnologias" maxlength="500" placeholder="Facturación SRI, IA local"></label>
+        </div>
+        <label>Lanzamiento <small>(para prototipos y en desarrollo)</small><input name="lanzamiento" maxlength="40" placeholder="Ej.: Marzo 2027"></label>
+
+        <div class="media-box">
+          <div class="media-title">Beneficios <small>(hasta 8: título corto y explicación)</small></div>
+          <div class="pairs" id="beneficios"></div>
+          <button type="button" class="btn ghost sm add" id="add-beneficios">+ Agregar beneficio</button>
+        </div>
+        <div class="media-box">
+          <div class="media-title">Preguntas frecuentes <small>(hasta 12)</small></div>
+          <div class="pairs" id="faq"></div>
+          <button type="button" class="btn ghost sm add" id="add-faq">+ Agregar pregunta</button>
+        </div>
 
         <div class="media-box">
           <div class="media-title">Imagen principal</div>
