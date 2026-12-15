@@ -222,6 +222,19 @@ function videoLink(value, field) {
   return result;
 }
 
+function cleanPairsList(value, field, a, b, maxItems, maxA, maxB) {
+  if (value == null) return [];
+  if (!Array.isArray(value)) throw invalid(field, "Debe ser una lista.");
+  if (value.length > maxItems) throw invalid(field, `Máximo ${maxItems} elementos.`);
+  return value
+    .filter(isObject)
+    .map((pair, i) => ({
+      [a]: cleanText(pair[a], `${field}.${i}.${a}`, maxA, false),
+      [b]: cleanText(pair[b], `${field}.${i}.${b}`, maxB, false),
+    }))
+    .filter((pair) => pair[a] || pair[b]);
+}
+
 function validateSoftware(data) {
   if (!isObject(data) || !Array.isArray(data.items)) {
     throw new ApiError(422, "VALIDATION_ERROR", "El catálogo debe tener una lista items.");
@@ -247,13 +260,19 @@ function validateSoftware(data) {
       estado,
       resumen: cleanText(item.resumen, `${p}resumen`, 200),
       descripcion: cleanText(item.descripcion, `${p}descripcion`, 3000, false),
+      publico: cleanText(item.publico, `${p}publico`, 300, false),
       funciones: cleanArray(item.funciones, `${p}funciones`, 20, 160),
+      beneficios: cleanPairsList(item.beneficios, `${p}beneficios`, "titulo", "texto", 8, 60, 240),
+      plataformas: cleanArray(item.plataformas, `${p}plataformas`, 8, 30),
+      tecnologias: cleanArray(item.tecnologias, `${p}tecnologias`, 12, 40),
+      faq: cleanPairsList(item.faq, `${p}faq`, "pregunta", "respuesta", 12, 160, 600),
       imagen: safePath(item.imagen, `${p}imagen`, UPLOAD_FOLDERS),
       galeria: galeria.map((g, i) => safePath(g, `${p}galeria.${i}`, UPLOAD_FOLDERS)).filter(Boolean),
       demoUrl: safeLink(item.demoUrl, `${p}demoUrl`, false),
       videoUrl: videoLink(item.videoUrl, `${p}videoUrl`),
       documento: safePath(item.documento, `${p}documento`, DOC_FOLDERS),
       precio: cleanText(item.precio, `${p}precio`, 60, false),
+      lanzamiento: cleanText(item.lanzamiento, `${p}lanzamiento`, 40, false),
       destacado: item.destacado === true,
       publicado: item.publicado !== false,
       actualizado: validateDate(item.actualizado, `${p}actualizado`, false) || today(),
@@ -812,6 +831,7 @@ async function serveStatic(req, res, pathname, found) {
 
   const allowedPrefixes = [
     "/index.html",
+    "/software.html",
     "/css/",
     "/js/",
     "/assets/",

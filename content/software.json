@@ -7,6 +7,7 @@
       "estado": "disponible",
       "resumen": "Facturación electrónica autorizada por el SRI con inventario, punto de venta, caja y un asistente de IA.",
       "descripcion": "Sistema en la nube para negocios de Ecuador. Emite facturas, notas de crédito y cotizaciones firmadas y enviadas al SRI, controla el inventario con cada venta y compra, abre y cierra caja, y responde preguntas sobre tus ventas y cobros con un asistente de IA que corre en nuestro propio servidor.",
+      "publico": "Tiendas, ferreterías, cafeterías, distribuidoras y cualquier negocio de Ecuador que necesite emitir comprobantes electrónicos.",
       "funciones": [
         "Facturas, notas de crédito y cotizaciones electrónicas",
         "Inventario, compras y proveedores",
@@ -14,6 +15,49 @@
         "Clientes, cartera y reportes",
         "Asistente IA con los datos de tu empresa",
         "Inicio de sesión en 2 pasos"
+      ],
+      "beneficios": [
+        {
+          "titulo": "Factura en segundos",
+          "texto": "Comprobantes firmados y enviados al SRI sin salir del sistema. El cliente recibe su RIDE y XML por correo."
+        },
+        {
+          "titulo": "Inventario siempre al día",
+          "texto": "Cada venta y cada compra actualizan el stock automáticamente."
+        },
+        {
+          "titulo": "Pregúntale a tu negocio",
+          "texto": "El asistente de IA responde con tus ventas, cobros e inventario reales."
+        },
+        {
+          "titulo": "Seguro desde el inicio",
+          "texto": "Verificación en 2 pasos y permisos por usuario."
+        }
+      ],
+      "plataformas": [
+        "Web",
+        "Celular",
+        "Tablet"
+      ],
+      "tecnologias": [
+        "Facturación electrónica SRI",
+        "IA local",
+        "Verificación en 2 pasos",
+        "En la nube"
+      ],
+      "faq": [
+        {
+          "pregunta": "¿Necesito firma electrónica?",
+          "respuesta": "Sí, el SRI la exige para emitir comprobantes electrónicos. Te ayudamos a configurarla."
+        },
+        {
+          "pregunta": "¿Funciona en el celular?",
+          "respuesta": "Sí, funciona en el navegador de tu PC, tablet o celular sin instalar nada."
+        },
+        {
+          "pregunta": "¿La IA comparte mis datos?",
+          "respuesta": "No. El asistente corre en nuestro propio servidor y solo responde con la información de tu empresa."
+        }
       ],
       "imagen": "/assets/img/facturacion-asistente-ia.jpg",
       "galeria": [
@@ -25,6 +69,7 @@
       "videoUrl": "",
       "documento": "",
       "precio": "",
+      "lanzamiento": "",
       "destacado": true,
       "publicado": true,
       "actualizado": "2026-12-14"

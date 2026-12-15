@@ -1,218 +1,212 @@
 /*
- * Arubit · Página pública
- * Carga content/empresa.json y content/software.json (los edita el panel
- * administrativo) y arma el catálogo. Todo el texto se inserta con
- * textContent: nada del JSON se interpreta como HTML.
+ * Arubit · Página de inicio
+ * Portada animada, software destacado, catálogo con búsqueda y filtros,
+ * línea de "lo que viene" y formulario a WhatsApp.
  */
 (function () {
   "use strict";
+  var A = window.Arubit;
+  var $ = A.$, $$ = A.$$, el = A.el;
 
-  var ESTADOS = {
-    disponible: "Disponible",
-    prototipo: "Prototipo",
-    desarrollo: "En desarrollo",
-  };
-
-  var empresa = {
-    whatsapp: "593997732858",
-    mensaje_whatsapp: "Hola Arubit, quisiera más información sobre sus sistemas.",
-  };
   var items = [];
   var filtro = "todos";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var texto = "";
 
-  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
-  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  // ---------- Palabra que rota en el titular ----------
+  (function rotar() {
+    var palabras = ["facturar", "vender más", "automatizar", "crecer", "decidir con datos"];
+    var nodo = $("#rot");
+    if (!nodo || A.reduce) return;
+    var i = 0;
+    function escribir(palabra, n, borrar) {
+      nodo.textContent = palabra.slice(0, n);
+      if (!borrar && n < palabra.length) return setTimeout(function () { escribir(palabra, n + 1); }, 70);
+      if (!borrar) return setTimeout(function () { escribir(palabra, n, true); }, 1800);
+      if (n > 0) return setTimeout(function () { escribir(palabra, n - 1, true); }, 35);
+      i = (i + 1) % palabras.length;
+      setTimeout(function () { escribir(palabras[i], 1); }, 250);
+    }
+    setTimeout(function () { escribir(palabras[0], palabras[0].length, true); }, 2200);
+  })();
 
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = text;
-    return node;
-  }
-
-  // Solo rutas locales de la web o enlaces http(s).
-  function safeSrc(value) {
-    return typeof value === "string" && /^\/assets\/[\w./-]+$/.test(value) && value.indexOf("..") < 0 ? value : "";
-  }
-  function safeHref(value) {
-    return typeof value === "string" && /^https?:\/\//i.test(value) ? value : "";
-  }
-
-  function waLink(text) {
-    var num = String(empresa.whatsapp || "").replace(/\D/g, "");
-    return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
-  }
-
-  function getJson(url) {
-    return fetch(url, { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw new Error(url);
-      return r.json();
+  // ---------- Contadores ----------
+  function contar(n) {
+    $$("[data-n]").forEach(function (dd) {
+      var fin = n[dd.getAttribute("data-n")] || 0;
+      if (A.reduce || !fin) { dd.textContent = fin; return; }
+      var t0 = null;
+      requestAnimationFrame(function paso(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / 1100, 1);
+        dd.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(paso);
+      });
     });
+    $$("[data-count]").forEach(function (s) { s.textContent = n[s.getAttribute("data-count")] || 0; });
   }
 
-  // ---------- Empresa ----------
-  function aplicarEmpresa(data) {
-    if (!data || typeof data !== "object") return;
-    Object.keys(data).forEach(function (k) { if (data[k]) empresa[k] = data[k]; });
-    $$("[data-empresa]").forEach(function (node) {
-      var v = empresa[node.getAttribute("data-empresa")];
-      if (typeof v === "string" && v.trim()) node.textContent = v;
-    });
-    var extra = $("#contact-extra");
-    var partes = [];
-    if (empresa.correo) partes.push(empresa.correo);
-    if (empresa.ciudad) partes.push(empresa.ciudad);
-    extra.textContent = partes.join(" · ");
+  function fondo(nodo, src) {
+    nodo.textContent = "";
+    if (!src) return;
+    var img = el("img");
+    img.src = src;
+    img.alt = "";
+    nodo.appendChild(img);
+  }
+
+  // ---------- Portada y destacado ----------
+  function portada(dest) {
+    if (!dest) return;
+    var fotos = [dest.imagen].concat(dest.galeria || []).map(A.safeSrc).filter(Boolean);
+    fondo($("#hv-1"), fotos[0]);
+    fondo($("#hv-2"), fotos[1] || fotos[0]);
+    $("#hv-name").textContent = dest.nombre;
+
+    var sec = $("#destacado");
+    sec.hidden = false;
+    $("#sp-name").textContent = dest.nombre;
+    $("#sp-sum").textContent = dest.resumen;
+    var img = $("#sp-img");
+    img.src = fotos[0] || "";
+    img.alt = "Captura de " + dest.nombre;
+    img.hidden = !fotos.length;
+    var tabs = $("#sp-tabs");
+    tabs.textContent = "";
+    if (fotos.length > 1) {
+      fotos.forEach(function (src, i) {
+        var b = el("button", i === 0 ? "on" : "");
+        b.type = "button";
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", i === 0);
+        b.setAttribute("aria-label", "Captura " + (i + 1));
+        var t = el("img");
+        t.src = src;
+        t.alt = "";
+        b.appendChild(t);
+        b.addEventListener("click", function () {
+          img.src = src;
+          $$("button", tabs).forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+        });
+        tabs.appendChild(b);
+      });
+    }
+    img.onclick = function () { A.lightbox(fotos, Math.max(0, fotos.indexOf(img.getAttribute("src")))); };
+
+    var ul = $("#sp-benefits");
+    ul.textContent = "";
+    var bens = (dest.beneficios || []).filter(function (b) { return b && b.titulo; });
+    if (bens.length) {
+      bens.slice(0, 4).forEach(function (b) {
+        var li = el("li");
+        li.appendChild(el("strong", null, b.titulo));
+        if (b.texto) li.appendChild(el("span", null, b.texto));
+        ul.appendChild(li);
+      });
+    } else {
+      (dest.funciones || []).slice(0, 5).forEach(function (f) { ul.appendChild(el("li", null, f)); });
+    }
+    $("#sp-more").href = A.productUrl(dest);
+    var wa = $("#sp-wa");
+    wa.href = A.waLink("Hola Arubit, quiero una demo de " + dest.nombre + ".");
+    wa.target = "_blank";
+    wa.rel = "noopener";
   }
 
   // ---------- Catálogo ----------
-  function badge(estado) {
-    return el("span", "badge " + estado, ESTADOS[estado] || estado);
-  }
-
   function tarjeta(item) {
-    var card = el("button", "card reveal" + (item.destacado ? " feat" : ""));
-    card.type = "button";
-    card.setAttribute("aria-label", "Ver detalles de " + item.nombre);
+    var card = el("a", "card reveal" + (item.destacado ? " feat" : ""));
+    card.href = A.productUrl(item);
     var thumb = el("div", "thumb");
-    var src = safeSrc(item.imagen);
+    var src = A.safeSrc(item.imagen);
     if (src) {
       var img = el("img");
       img.src = src;
       img.alt = "";
       img.loading = "lazy";
       thumb.appendChild(img);
-    } else {
-      thumb.appendChild(el("span", "ph", "[ ]"));
-    }
+    } else thumb.appendChild(el("span", "ph", "[ ]"));
+    var nfotos = (src ? 1 : 0) + (item.galeria || []).filter(A.safeSrc).length;
+    if (nfotos > 1) thumb.appendChild(el("span", "nphotos", nfotos + " capturas"));
     card.appendChild(thumb);
 
     var body = el("div", "body");
-    var badges = el("div", "badges");
-    badges.appendChild(badge(item.estado));
-    body.appendChild(badges);
+    var top = el("div", "badges");
+    top.appendChild(A.badge(item.estado));
+    if (item.destacado) top.appendChild(el("span", "badge star", "Destacado"));
+    body.appendChild(top);
     if (item.categoria) body.appendChild(el("span", "cat", item.categoria));
     body.appendChild(el("h3", null, item.nombre));
     body.appendChild(el("p", null, item.resumen));
-    body.appendChild(el("span", "more", "ver detalles →"));
+    if ((item.plataformas || []).length) {
+      var pl = el("div", "plats");
+      item.plataformas.slice(0, 4).forEach(function (p) { pl.appendChild(el("span", null, p)); });
+      body.appendChild(pl);
+    }
+    var foot = el("div", "card-foot");
+    foot.appendChild(el("span", "more", "ver detalles →"));
+    if (item.demoUrl) foot.appendChild(el("span", "demo-tag", "demo disponible"));
+    else if (item.lanzamiento && item.estado !== "disponible") foot.appendChild(el("span", "demo-tag", item.lanzamiento));
+    body.appendChild(foot);
     card.appendChild(body);
-    card.addEventListener("click", function () { abrir(item); });
     return card;
+  }
+
+  function coincide(item) {
+    if (filtro !== "todos" && item.estado !== filtro) return false;
+    if (!texto) return true;
+    var hay = [item.nombre, item.categoria, item.resumen].concat(item.funciones || []).join(" ").toLowerCase();
+    return hay.indexOf(texto) >= 0;
   }
 
   function pintarCatalogo() {
     var cont = $("#catalog");
     cont.textContent = "";
-    var lista = items.filter(function (i) { return filtro === "todos" || i.estado === filtro; });
+    var lista = items.filter(coincide);
     if (!lista.length) {
-      cont.appendChild(el("p", "empty", items.length ? "No hay software en esta categoría por ahora." : "Pronto publicaremos nuestro software aquí."));
+      cont.appendChild(el("p", "empty", items.length ? "No encontramos software con ese filtro." : "Pronto publicaremos nuestro software aquí."));
       return;
     }
-    lista.forEach(function (item) { cont.appendChild(tarjeta(item)); });
-    observar();
+    lista.forEach(function (i) { cont.appendChild(tarjeta(i)); });
+    A.observar();
   }
 
-  function contar() {
-    var n = { todos: items.length, disponible: 0, prototipo: 0, desarrollo: 0 };
-    items.forEach(function (i) { if (n[i.estado] != null) n[i.estado]++; });
-    $$("[data-count]").forEach(function (s) { s.textContent = n[s.getAttribute("data-count")]; });
-
-    // Terminal del inicio
-    var out = $("#term-out");
-    if (!items.length) { out.textContent = "0 programas publicados"; return; }
-    out.textContent = items.slice(0, 4).map(function (i) {
-      return "› " + i.nombre + "  [" + (ESTADOS[i.estado] || i.estado).toLowerCase() + "]";
-    }).join("\n") + (items.length > 4 ? "\n… y " + (items.length - 4) + " más" : "");
-
-    // Opciones del formulario
-    var sel = $("#interes");
-    sel.textContent = "";
-    items.forEach(function (i) { sel.appendChild(el("option", null, i.nombre)); });
-    sel.appendChild(el("option", null, "Un software a la medida"));
-    sel.appendChild(el("option", null, "Otro"));
-  }
-
-  $$(".chip").forEach(function (chip) {
+  $$(".chip[data-filter]").forEach(function (chip) {
     chip.addEventListener("click", function () {
       filtro = chip.getAttribute("data-filter");
-      $$(".chip").forEach(function (c) {
-        var on = c === chip;
-        c.classList.toggle("on", on);
-        c.setAttribute("aria-pressed", on);
+      $$(".chip[data-filter]").forEach(function (c) {
+        c.classList.toggle("on", c === chip);
+        c.setAttribute("aria-pressed", c === chip);
       });
       pintarCatalogo();
     });
   });
-
-  // ---------- Detalle ----------
-  var dialog = $("#detail");
-
-  function abrir(item) {
-    $("#d-badge").className = "badge " + item.estado;
-    $("#d-badge").textContent = ESTADOS[item.estado] || item.estado;
-    $("#d-title").textContent = item.nombre;
-    $("#d-cat").textContent = item.categoria || "";
-    $("#d-desc").textContent = item.descripcion || item.resumen;
-    $("#d-price").textContent = item.precio || "";
-
-    var funcs = $("#d-funcs");
-    funcs.textContent = "";
-    (item.funciones || []).forEach(function (f) { funcs.appendChild(el("li", null, f)); });
-
-    var fotos = [item.imagen].concat(item.galeria || []).map(safeSrc).filter(Boolean);
-    var main = $("#d-img");
-    var thumbs = $("#d-thumbs");
-    thumbs.textContent = "";
-    main.hidden = !fotos.length;
-    if (fotos.length) {
-      main.src = fotos[0];
-      main.alt = "Captura de " + item.nombre;
-    }
-    if (fotos.length > 1) {
-      fotos.forEach(function (src, idx) {
-        var b = el("button", idx === 0 ? "on" : "");
-        b.type = "button";
-        b.setAttribute("aria-label", "Ver captura " + (idx + 1));
-        var im = el("img");
-        im.src = src;
-        im.alt = "";
-        b.appendChild(im);
-        b.addEventListener("click", function () {
-          main.src = src;
-          $$("button", thumbs).forEach(function (x) { x.classList.toggle("on", x === b); });
-        });
-        thumbs.appendChild(b);
-      });
-    }
-
-    var acts = $("#d-actions");
-    acts.textContent = "";
-    var demo = safeHref(item.demoUrl);
-    if (demo) acts.appendChild(enlace("Probar demo →", demo, "btn"));
-    var video = safeHref(item.videoUrl);
-    if (video) acts.appendChild(enlace("Ver video", video, "btn ghost"));
-    if (safeSrc(item.documento)) acts.appendChild(enlace("Descargar ficha (PDF)", item.documento, "btn ghost"));
-    acts.appendChild(enlace(
-      "Me interesa",
-      waLink("Hola Arubit, me interesa " + item.nombre + ". ¿Me dan más información?"),
-      demo ? "btn ghost" : "btn"
-    ));
-
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-  }
-
-  function enlace(texto, href, cls) {
-    var a = el("a", cls, texto);
-    a.href = href;
-    if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
-    return a;
-  }
-
-  dialog.addEventListener("click", function (e) {
-    if (e.target === dialog || e.target.hasAttribute("data-close")) dialog.close();
+  $("#q").addEventListener("input", function (e) {
+    texto = e.target.value.trim().toLowerCase();
+    pintarCatalogo();
   });
+
+  // ---------- Lo que viene ----------
+  function roadmap() {
+    var lista = items.filter(function (i) { return i.estado !== "disponible"; });
+    lista.sort(function (a, b) { return a.estado === b.estado ? 0 : a.estado === "prototipo" ? -1 : 1; });
+    if (!lista.length) return;
+    $("#roadmap").hidden = false;
+    var ol = $("#timeline");
+    ol.textContent = "";
+    lista.forEach(function (item) {
+      var li = el("li", "reveal " + item.estado);
+      var a = el("a");
+      a.href = A.productUrl(item);
+      var head = el("div", "tl-head");
+      head.appendChild(A.badge(item.estado));
+      if (item.lanzamiento) head.appendChild(el("span", "tl-date", item.lanzamiento));
+      a.appendChild(head);
+      a.appendChild(el("h3", null, item.nombre));
+      a.appendChild(el("p", null, item.resumen));
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+  }
 
   // ---------- Formulario ----------
   $("#lead").addEventListener("submit", function (e) {
@@ -220,42 +214,27 @@
     var f = e.target;
     var msg = "Hola Arubit, soy " + f.nombre.value.trim() + ". Me interesa: " + f.interes.value + ".";
     if (f.mensaje.value.trim()) msg += " " + f.mensaje.value.trim();
-    window.open(waLink(msg), "_blank", "noopener");
+    window.open(A.waLink(msg), "_blank", "noopener");
   });
-
-  // ---------- Menú móvil ----------
-  var burger = $(".burger");
-  burger.addEventListener("click", function () {
-    var open = document.body.classList.toggle("menu-open");
-    burger.setAttribute("aria-expanded", open);
-  });
-  $("#menu").addEventListener("click", function (e) {
-    if (e.target.tagName === "A") {
-      document.body.classList.remove("menu-open");
-      burger.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  // ---------- Aparición ----------
-  var io = !reduce && "IntersectionObserver" in window
-    ? new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-      }, { threshold: 0.1 })
-    : null;
-  function observar() {
-    $$(".reveal:not(.in)").forEach(function (n) { if (io) io.observe(n); else n.classList.add("in"); });
-  }
-
-  $("#y").textContent = new Date().getFullYear();
 
   // ---------- Carga ----------
-  getJson("content/empresa.json").then(aplicarEmpresa).catch(function () {});
-  getJson("content/software.json")
-    .then(function (data) {
-      var lista = data && Array.isArray(data.items) ? data.items : [];
-      items = lista.filter(function (i) { return i && i.publicado !== false && i.nombre; });
-      items.sort(function (a, b) { return (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0); });
-    })
-    .catch(function () { items = []; })
-    .then(function () { contar(); pintarCatalogo(); });
+  A.cargar().then(function (lista) {
+    items = lista.slice().sort(function (a, b) { return (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0); });
+    var n = { todos: items.length, disponible: 0, prototipo: 0, desarrollo: 0, camino: 0 };
+    items.forEach(function (i) { if (n[i.estado] != null) n[i.estado]++; });
+    n.camino = n.prototipo + n.desarrollo;
+    contar(n);
+    portada(items.filter(function (i) { return i.destacado; })[0] || items[0]);
+    pintarCatalogo();
+    roadmap();
+
+    var sel = $("#interes");
+    sel.textContent = "";
+    items.forEach(function (i) { sel.appendChild(el("option", null, i.nombre)); });
+    sel.appendChild(el("option", null, "Un software a la medida"));
+    sel.appendChild(el("option", null, "Otro"));
+    var pedido = new URLSearchParams(location.search).get("interes");
+    if (pedido) Array.prototype.forEach.call(sel.options, function (o) { if (o.text === pedido) o.selected = true; });
+    A.observar();
+  });
 })();

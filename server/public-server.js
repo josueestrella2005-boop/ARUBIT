@@ -40,6 +40,7 @@ const MIME = {
 
 const PUBLIC_PREFIXES = [
   "/index.html",
+  "/software.html",
   "/robots.txt",
   "/sitemap.xml",
   "/site.webmanifest",
