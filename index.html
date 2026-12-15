@@ -56,7 +56,7 @@
           </dl>
         </div>
         <div class="hero2-visual" aria-hidden="true">
-          <div class="win back"><div class="win-top"><i></i><i></i><i></i></div><div class="win-img" id="hv-2"></div></div>
+          <div class="win back"><div class="win-top"><i></i><i></i><i></i><span id="hv-name2"></span></div><div class="win-img" id="hv-2"></div></div>
           <div class="win front"><div class="win-top"><i></i><i></i><i></i><span id="hv-name">arubit</span></div><div class="win-img" id="hv-1"></div></div>
           <div class="chip-float c1"><span class="ok">✓</span> Factura autorizada por el SRI</div>
           <div class="chip-float c2"><b>✦</b> IA que responde con tus datos</div>
@@ -73,24 +73,34 @@
       </div>
     </div>
 
-    <!-- DESTACADO -->
-    <section class="sec spotlight" id="destacado" hidden>
+    <!-- VENTANAS DE SOFTWARE -->
+    <section class="sec showcase" id="destacado" hidden>
       <div class="wrap">
-        <div class="sec-head left">
-          <span class="kicker">[ destacado ]</span>
-          <h2 id="sp-name"></h2>
-          <p id="sp-sum"></p>
+        <div class="sec-head">
+          <span class="kicker">[ software en acción ]</span>
+          <h2>Mira nuestros sistemas por dentro</h2>
+          <p>Cambia de pestaña para ver cada software.</p>
         </div>
-        <div class="sp-grid">
-          <div class="sp-media">
-            <div class="sp-screen"><img id="sp-img" alt=""></div>
-            <div class="sp-tabs" id="sp-tabs" role="tablist" aria-label="Capturas"></div>
+        <div class="browser" id="browser">
+          <div class="browser-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="btabs" id="btabs" role="tablist" aria-label="Software"></div>
           </div>
-          <div class="sp-side">
-            <ul class="sp-benefits" id="sp-benefits"></ul>
-            <div class="sp-actions">
-              <a class="btn" id="sp-more" href="#">Ver todo el detalle →</a>
-              <a class="btn ghost" id="sp-wa" href="#">Pedir una demo</a>
+          <div class="browser-url" aria-hidden="true"><span class="lock">●</span> <span id="burl">arubit.app</span></div>
+          <div class="browser-body" id="bpanel" role="tabpanel">
+            <div class="bshot">
+              <button type="button" class="bshot-main" id="bshot-main" aria-label="Ampliar captura"><img id="bimg" alt=""><span class="ph" id="bph" hidden>[ ]</span></button>
+              <div class="bdots" id="bdots"></div>
+            </div>
+            <div class="binfo">
+              <div class="badges" id="bbadges"></div>
+              <h3 id="bname"></h3>
+              <p id="bsum"></p>
+              <ul class="blist" id="blist"></ul>
+              <div class="bactions">
+                <a class="btn" id="bmore" href="#">Ver todo el detalle →</a>
+                <a class="btn ghost" id="bwa" href="#">Me interesa</a>
+              </div>
             </div>
           </div>
         </div>

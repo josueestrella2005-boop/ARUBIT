@@ -54,62 +54,131 @@
     nodo.appendChild(img);
   }
 
-  // ---------- Portada y destacado ----------
-  function portada(dest) {
-    if (!dest) return;
-    var fotos = [dest.imagen].concat(dest.galeria || []).map(A.safeSrc).filter(Boolean);
-    fondo($("#hv-1"), fotos[0]);
-    fondo($("#hv-2"), fotos[1] || fotos[0]);
-    $("#hv-name").textContent = dest.nombre;
+  // ---------- Portada: una ventana por software ----------
+  function fotosDe(item) {
+    return [item.imagen].concat(item.galeria || []).map(A.safeSrc).filter(Boolean);
+  }
 
-    var sec = $("#destacado");
-    sec.hidden = false;
-    $("#sp-name").textContent = dest.nombre;
-    $("#sp-sum").textContent = dest.resumen;
-    var img = $("#sp-img");
-    img.src = fotos[0] || "";
-    img.alt = "Captura de " + dest.nombre;
+  function portada(lista) {
+    if (!lista.length) return;
+    var a = lista[0];
+    var b = lista[1] || lista[0];
+    var fa = fotosDe(a), fb = fotosDe(b);
+    fondo($("#hv-1"), fa[0]);
+    fondo($("#hv-2"), b === a ? fa[1] || fa[0] : fb[0]);
+    $("#hv-name").textContent = a.nombre;
+    var n2 = $("#hv-name2");
+    if (n2) n2.textContent = b.nombre;
+  }
+
+  // ---------- Ventana con pestañas, una por software ----------
+  var vitrina = { lista: [], actual: 0, foto: 0, timer: null, pausa: false };
+
+  function vitrinaMostrar(i, foco) {
+    var v = vitrina;
+    v.actual = i;
+    v.foto = 0;
+    var item = v.lista[i];
+    $$(".btab", $("#btabs")).forEach(function (t, k) {
+      var on = k === i;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      if (on && foco) t.focus();
+      if (on) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    $("#bpanel").setAttribute("aria-labelledby", "btab-" + i);
+    $("#burl").textContent = "arubit.app/" + item.id;
+
+    var fotos = fotosDe(item);
+    var img = $("#bimg");
     img.hidden = !fotos.length;
-    var tabs = $("#sp-tabs");
-    tabs.textContent = "";
+    $("#bph").hidden = !!fotos.length;
+    if (fotos.length) { img.src = fotos[0]; img.alt = "Captura de " + item.nombre; }
+    var dots = $("#bdots");
+    dots.textContent = "";
     if (fotos.length > 1) {
-      fotos.forEach(function (src, i) {
-        var b = el("button", i === 0 ? "on" : "");
-        b.type = "button";
-        b.setAttribute("role", "tab");
-        b.setAttribute("aria-selected", i === 0);
-        b.setAttribute("aria-label", "Captura " + (i + 1));
+      fotos.forEach(function (src, k) {
+        var d = el("button", k === 0 ? "on" : "");
+        d.type = "button";
+        d.setAttribute("aria-label", "Captura " + (k + 1) + " de " + item.nombre);
         var t = el("img");
         t.src = src;
         t.alt = "";
-        b.appendChild(t);
-        b.addEventListener("click", function () {
+        d.appendChild(t);
+        d.addEventListener("click", function () {
+          v.foto = k;
           img.src = src;
-          $$("button", tabs).forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+          $$("button", dots).forEach(function (x) { x.classList.toggle("on", x === d); });
         });
-        tabs.appendChild(b);
+        dots.appendChild(d);
       });
     }
-    img.onclick = function () { A.lightbox(fotos, Math.max(0, fotos.indexOf(img.getAttribute("src")))); };
+    $("#bshot-main").onclick = fotos.length ? function () { A.lightbox(fotos, v.foto); } : null;
 
-    var ul = $("#sp-benefits");
+    var bd = $("#bbadges");
+    bd.textContent = "";
+    bd.appendChild(A.badge(item.estado));
+    if (item.categoria) bd.appendChild(el("span", "bcat", item.categoria));
+    $("#bname").textContent = item.nombre;
+    $("#bsum").textContent = item.resumen;
+    var ul = $("#blist");
     ul.textContent = "";
-    var bens = (dest.beneficios || []).filter(function (b) { return b && b.titulo; });
-    if (bens.length) {
-      bens.slice(0, 4).forEach(function (b) {
-        var li = el("li");
-        li.appendChild(el("strong", null, b.titulo));
-        if (b.texto) li.appendChild(el("span", null, b.texto));
-        ul.appendChild(li);
-      });
-    } else {
-      (dest.funciones || []).slice(0, 5).forEach(function (f) { ul.appendChild(el("li", null, f)); });
-    }
-    $("#sp-more").href = A.productUrl(dest);
-    var wa = $("#sp-wa");
-    wa.href = A.waLink("Hola Arubit, quiero una demo de " + dest.nombre + ".");
+    var bens = (item.beneficios || []).filter(function (x) { return x && x.titulo; }).map(function (x) { return x.titulo; });
+    (bens.length ? bens : item.funciones || []).slice(0, 4).forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    $("#bmore").href = A.productUrl(item);
+    var wa = $("#bwa");
+    wa.href = A.waLink("Hola Arubit, me interesa " + item.nombre + ". ¿Me dan más información?");
     wa.target = "_blank";
     wa.rel = "noopener";
+
+    var panel = $("#bpanel");
+    panel.classList.remove("swap");
+    void panel.offsetWidth;
+    panel.classList.add("swap");
+    vitrinaPrograma();
+  }
+
+  function vitrinaPrograma() {
+    var v = vitrina;
+    clearTimeout(v.timer);
+    var bar = $(".btab.on .bprog");
+    $$(".bprog").forEach(function (p) { p.style.animation = "none"; });
+    if (A.reduce || v.lista.length < 2 || v.pausa) return;
+    if (bar) { void bar.offsetWidth; bar.style.animation = ""; }
+    v.timer = setTimeout(function () { vitrinaMostrar((v.actual + 1) % v.lista.length); }, 8000);
+  }
+
+  function vitrinaIniciar(lista) {
+    if (!lista.length) return;
+    vitrina.lista = lista;
+    $("#destacado").hidden = false;
+    var tabs = $("#btabs");
+    tabs.textContent = "";
+    lista.forEach(function (item, i) {
+      var t = el("button", "btab " + item.estado);
+      t.type = "button";
+      t.id = "btab-" + i;
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-controls", "bpanel");
+      t.appendChild(el("span", "bdot"));
+      t.appendChild(el("span", "bname", item.nombre));
+      t.appendChild(el("span", "bprog"));
+      t.addEventListener("click", function () { vitrinaMostrar(i); });
+      tabs.appendChild(t);
+    });
+    tabs.addEventListener("keydown", function (e) {
+      var n = vitrina.lista.length;
+      if (e.key === "ArrowRight") { e.preventDefault(); vitrinaMostrar((vitrina.actual + 1) % n, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); vitrinaMostrar((vitrina.actual - 1 + n) % n, true); }
+    });
+    var box = $("#browser");
+    function pausar(p) { vitrina.pausa = p; vitrina.pausa ? clearTimeout(vitrina.timer) : vitrinaPrograma(); }
+    box.addEventListener("mouseenter", function () { pausar(true); });
+    box.addEventListener("mouseleave", function () { pausar(false); });
+    box.addEventListener("focusin", function () { pausar(true); });
+    box.addEventListener("focusout", function () { pausar(false); });
+    vitrinaMostrar(0);
   }
 
   // ---------- Catálogo ----------
@@ -224,7 +293,8 @@
     items.forEach(function (i) { if (n[i.estado] != null) n[i.estado]++; });
     n.camino = n.prototipo + n.desarrollo;
     contar(n);
-    portada(items.filter(function (i) { return i.destacado; })[0] || items[0]);
+    portada(items);
+    vitrinaIniciar(items);
     pintarCatalogo();
     roadmap();
 
