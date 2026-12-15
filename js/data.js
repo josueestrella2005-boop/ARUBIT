@@ -1,6 +1,7 @@
 /*
  * Arubit · Datos y utilidades compartidas de la página pública.
- * Lee content/empresa.json y content/software.json (los escribe el panel).
+ * Lee los archivos de content/ que escribe el panel: software, contacto,
+ * textos, imágenes, promociones, servicios y documentos.
  * Todo texto del JSON se inserta con textContent, nunca como HTML.
  */
 (function () {
@@ -12,6 +13,8 @@
     whatsapp: "593997732858",
     mensaje_whatsapp: "Hola Arubit, quisiera más información sobre sus sistemas.",
   };
+  // Todo lo que llega de content/ queda aquí para las páginas.
+  var datos = { textos: {}, imagenes: {}, promociones: [], servicios: [], documentos: [] };
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
@@ -71,26 +74,121 @@
     if (data && typeof data === "object") {
       Object.keys(data).forEach(function (k) { if (data[k]) empresa[k] = data[k]; });
     }
-    $$("[data-empresa]").forEach(function (node) {
-      var v = empresa[node.getAttribute("data-empresa")];
-      if (typeof v === "string" && v.trim()) node.textContent = v;
+    $$("[data-c]").forEach(function (node) {
+      var v = empresa[node.getAttribute("data-c")];
+      var hasValue = typeof v === "string" && v.trim();
+      if (hasValue) node.textContent = v;
+      var wrap = node.closest("[data-c-wrap]");
+      if (wrap) wrap.hidden = !hasValue;
     });
     $$("[data-wa]").forEach(function (a) {
       a.href = waLink(a.getAttribute("data-wa") || "");
       a.target = "_blank";
       a.rel = "noopener";
     });
+    var mail = $("#c-mail");
+    if (mail && empresa.correo) mail.href = "mailto:" + empresa.correo;
+    var social = $("#social");
+    if (social) {
+      social.textContent = "";
+      [["facebook", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["linkedin", "LinkedIn"], ["youtube", "YouTube"]].forEach(function (r) {
+        var href = safeHref(empresa[r[0]]);
+        if (href) social.appendChild(link(r[1], href));
+      });
+      social.hidden = !social.children.length;
+    }
+    var app = safeHref(empresa.appUrl);
+    $$("[data-app]").forEach(function (a) {
+      a.hidden = !app;
+      if (app) { a.href = app; a.target = "_blank"; a.rel = "noopener"; }
+    });
+  }
+
+  // Textos fijos: data-t pone el texto tal cual; data-k lo pone como [ etiqueta ].
+  function aplicarTextos(t) {
+    datos.textos = t && typeof t === "object" ? t : {};
+    var val = function (k) { var v = datos.textos[k]; return typeof v === "string" && v.trim() ? v.trim() : ""; };
+    $$("[data-t]").forEach(function (n) { var v = val(n.getAttribute("data-t")); if (v) n.textContent = v; });
+    $$("[data-k]").forEach(function (n) { var v = val(n.getAttribute("data-k")); if (v) n.textContent = "[ " + v + " ]"; });
+  }
+
+  function aplicarImagenes(img) {
+    datos.imagenes = img && typeof img === "object" ? img : {};
+    var logo = safeSrc(datos.imagenes.logo);
+    if (logo) {
+      $$(".brand").forEach(function (b) {
+        b.textContent = "";
+        var i = el("img", "brand-img");
+        i.src = logo;
+        i.alt = "Arubit";
+        b.appendChild(i);
+      });
+    }
+    var fav = safeSrc(datos.imagenes.favicon);
+    if (fav) {
+      var ico = document.querySelector('link[rel="icon"]');
+      if (ico) { ico.href = fav; ico.removeAttribute("type"); }
+    }
+  }
+
+  function hoy() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  // Promociones activas y dentro de su vigencia, en orden.
+  function promosVigentes(lista) {
+    var h = hoy();
+    return (Array.isArray(lista) ? lista : [])
+      .filter(function (p) {
+        return p && p.titulo && p.activa !== false && (!p.fecha_inicio || p.fecha_inicio <= h) && (!p.fecha_fin || p.fecha_fin >= h);
+      })
+      .sort(function (a, b) { return (a.orden || 0) - (b.orden || 0); });
+  }
+
+  function promoHref(p) {
+    return p.software ? "software.html?id=" + encodeURIComponent(p.software) : waLink("Hola Arubit, me interesa la promoción «" + p.titulo + "».");
+  }
+
+  function barraPromo() {
+    var bar = $("#promo-bar");
+    if (!bar) return;
+    var p = datos.promociones.filter(function (x) { return x.mostrar_barra; })[0];
+    if (!p) return;
+    bar.textContent = "";
+    var a = link("", promoHref(p));
+    a.appendChild(el("b", null, p.titulo));
+    if (p.descripcion) a.appendChild(el("span", null, " " + p.descripcion));
+    a.appendChild(el("span", "go", " " + (p.boton_texto || "Ver más") + " →"));
+    bar.appendChild(a);
+    bar.hidden = false;
+  }
+
+  function items(data) {
+    return data && Array.isArray(data.items) ? data.items : [];
   }
 
   function cargar() {
-    var pEmpresa = getJson("content/empresa.json").then(aplicarEmpresa).catch(function () { aplicarEmpresa(null); });
+    var opt = function (url, fn) { return getJson(url).then(fn).catch(function () { fn(null); }); };
+    var pasos = [
+      opt("content/contacto.json", aplicarEmpresa),
+      opt("content/textos.json", aplicarTextos),
+      opt("content/imagenes.json", aplicarImagenes),
+      opt("content/promociones.json", function (d) { datos.promociones = promosVigentes(items(d)); barraPromo(); }),
+      opt("content/servicios.json", function (d) {
+        datos.servicios = items(d).filter(function (s) { return s && s.titulo && s.activo !== false; })
+          .sort(function (a, b) { return (a.orden || 0) - (b.orden || 0); });
+      }),
+      opt("content/documentos.json", function (d) {
+        datos.documentos = items(d).filter(function (x) { return x && x.titulo && x.publico !== false && safeSrc(x.archivo); });
+      }),
+    ];
     var pSoftware = getJson("content/software.json")
       .then(function (data) {
-        var lista = data && Array.isArray(data.items) ? data.items : [];
-        return lista.filter(function (i) { return i && i.publicado !== false && i.nombre && i.id; });
+        return items(data).filter(function (i) { return i && i.publicado !== false && i.nombre && i.id; });
       })
       .catch(function () { return []; });
-    return Promise.all([pEmpresa, pSoftware]).then(function (r) { return r[1]; });
+    return Promise.all(pasos.concat([pSoftware])).then(function (r) { return r[r.length - 1]; });
   }
 
   // ---------- Comunes a todas las páginas ----------
@@ -153,7 +251,7 @@
   }
 
   window.Arubit = {
-    ESTADOS: ESTADOS, empresa: empresa, $: $, $$: $$, el: el, safeSrc: safeSrc, safeHref: safeHref,
+    ESTADOS: ESTADOS, empresa: empresa, datos: datos, promoHref: promoHref, $: $, $$: $$, el: el, safeSrc: safeSrc, safeHref: safeHref,
     waLink: waLink, link: link, badge: badge, productUrl: productUrl, embedUrl: embedUrl,
     cargar: cargar, observar: observar, lightbox: lightbox, reduce: reduce,
   };

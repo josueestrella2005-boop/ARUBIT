@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "titulo": "Software a la medida",
+      "descripcion": "Construimos el sistema que tu negocio necesita, desde el prototipo hasta la puesta en marcha.",
+      "icono": "codigo",
+      "imagen": "",
+      "caracteristicas": [
+        "Prototipo antes de empezar",
+        "Avances cada semana"
+      ],
+      "boton_texto": "Cotizar",
+      "boton_url": "#contacto",
+      "activo": true,
+      "orden": 1
+    },
+    {
+      "titulo": "Páginas y aplicaciones web",
+      "descripcion": "Sitios rápidos y seguros con panel para que tú mismo actualices el contenido.",
+      "icono": "web",
+      "imagen": "",
+      "caracteristicas": [],
+      "boton_texto": "",
+      "boton_url": "",
+      "activo": true,
+      "orden": 2
+    },
+    {
+      "titulo": "Inteligencia artificial",
+      "descripcion": "Asistentes que responden con los datos de tu empresa y automatizan tareas repetitivas.",
+      "icono": "ia",
+      "imagen": "",
+      "caracteristicas": [],
+      "boton_texto": "",
+      "boton_url": "",
+      "activo": true,
+      "orden": 3
+    },
+    {
+      "titulo": "Soporte y mantenimiento",
+      "descripcion": "Actualizaciones, respaldos y ayuda directa por WhatsApp con quien hizo el sistema.",
+      "icono": "soporte",
+      "imagen": "",
+      "caracteristicas": [],
+      "boton_texto": "",
+      "boton_url": "",
+      "activo": true,
+      "orden": 4
+    }
+  ]
+}

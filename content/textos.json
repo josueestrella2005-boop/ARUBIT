@@ -1,0 +1,112 @@
+{
+  "boton_cabecera": "Hablemos →",
+  "portada_etiqueta": "Software que trabaja por tu negocio",
+  "portada_titulo_inicio": "Software para",
+  "portada_palabras": "facturar, vender más, controlar tu inventario, automatizar, crecer",
+  "portada_titulo_fin": "hecho en Ecuador.",
+  "portada_subtitulo": "En Arubit desarrollamos sistemas a la medida y productos listos para usar: facturación, gestión, automatización e inteligencia artificial. Mira lo que tenemos disponible y lo que estamos construyendo.",
+  "portada_boton_1": "Explorar el software",
+  "portada_boton_2": "Cotizar un proyecto",
+  "portada_chip_1": "Factura autorizada por el SRI",
+  "portada_chip_2": "IA que responde con tus datos",
+  "portada_chip_3": "Nuevos prototipos cada mes",
+  "franja": "Facturación electrónica, Inventarios, Punto de venta, Inteligencia artificial, Automatización, Apps web, Reportes, Sistemas a la medida",
+  "vitrina_etiqueta": "software en acción",
+  "vitrina_titulo": "Mira nuestros sistemas por dentro",
+  "vitrina_texto": "Cambia de pestaña para ver cada software.",
+  "catalogo_etiqueta": "software",
+  "catalogo_titulo": "Nuestro software",
+  "catalogo_texto": "Productos listos para usar, prototipos que ya puedes probar y lo que estamos construyendo.",
+  "promos_etiqueta": "promociones",
+  "promos_titulo": "Ofertas de este mes",
+  "servicios_etiqueta": "servicios",
+  "servicios_titulo": "Lo que hacemos por tu negocio",
+  "servicios_texto": "Además de nuestros productos, construimos y cuidamos el software que tu empresa necesita.",
+  "porque_etiqueta": "por qué arubit",
+  "porque_titulo": "Software que se entiende y que funciona aquí.",
+  "sectores_etiqueta": "sectores",
+  "sectores_titulo": "Para negocios de todo tipo",
+  "sectores_texto": "Si tu caso no está en la lista, lo construimos a la medida.",
+  "sectores": "Comercio y tiendas, Restaurantes y cafeterías, Ferreterías y distribuidoras, Salud y consultorios, Educación, Proveedores de internet, Servicios profesionales, Transporte y logística",
+  "roadmap_etiqueta": "lo que viene",
+  "roadmap_titulo": "En el laboratorio",
+  "roadmap_texto": "Prototipos y sistemas que estamos construyendo. Escríbenos si quieres probarlos primero.",
+  "proceso_etiqueta": "proceso",
+  "proceso_titulo": "Cómo trabajamos un proyecto a la medida",
+  "preguntas_etiqueta": "preguntas",
+  "preguntas_titulo": "Preguntas frecuentes",
+  "documentos_etiqueta": "descargas",
+  "documentos_titulo": "Catálogos y fichas",
+  "documentos_texto": "Descarga la información de nuestros sistemas en PDF.",
+  "contacto_etiqueta": "contacto",
+  "contacto_titulo": "¿Tienes una idea o necesitas un sistema?",
+  "contacto_texto": "Cuéntanos y te respondemos por WhatsApp.",
+  "contacto_boton": "Escribir por WhatsApp →",
+  "pie_descripcion": "Desarrollo de software",
+  "porque": [
+    {
+      "titulo": "Hecho para Ecuador",
+      "texto": "Pensado para el SRI, el RUC y la forma en que trabajan los negocios de aquí."
+    },
+    {
+      "titulo": "Pruébalo antes",
+      "texto": "Publicamos prototipos para que veas y opines antes de que salga la versión final."
+    },
+    {
+      "titulo": "IA que sí sirve",
+      "texto": "Asistentes que responden con los datos de tu empresa, en español y sin enviar tu información afuera."
+    },
+    {
+      "titulo": "Seguro por diseño",
+      "texto": "Verificación en 2 pasos, permisos por usuario y respaldos de la información."
+    },
+    {
+      "titulo": "Crece contigo",
+      "texto": "Empiezas con lo que necesitas y activas más módulos cuando tu negocio crece."
+    },
+    {
+      "titulo": "Soporte cercano",
+      "texto": "Hablas con quien hizo el sistema, por WhatsApp y en tu idioma."
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": "Escuchamos",
+      "texto": "Entendemos tu negocio y lo que necesitas resolver."
+    },
+    {
+      "titulo": "Prototipo",
+      "texto": "Te mostramos un prototipo para que lo pruebes antes de construir."
+    },
+    {
+      "titulo": "Desarrollo",
+      "texto": "Construimos por etapas y ves avances reales cada semana."
+    },
+    {
+      "titulo": "Entrega y soporte",
+      "texto": "Lo ponemos en marcha, capacitamos a tu equipo y damos soporte."
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Qué diferencia hay entre «Disponible», «Prototipo» y «En desarrollo»?",
+      "respuesta": "Disponible es un sistema listo para usar hoy. Prototipo es una versión que ya puedes ver y probar, pero todavía estamos mejorando. En desarrollo es algo que estamos construyendo y que pronto mostraremos."
+    },
+    {
+      "pregunta": "¿Puedo probar un prototipo?",
+      "respuesta": "Sí. Abre el software que te interesa y pulsa «Me interesa» o «Probar demo». Te damos acceso y nos ayudas con tu opinión."
+    },
+    {
+      "pregunta": "¿Hacen sistemas a la medida?",
+      "respuesta": "Sí. Cuéntanos qué necesitas por WhatsApp y te preparamos una propuesta con un prototipo para que lo veas antes de empezar."
+    },
+    {
+      "pregunta": "¿Necesito instalar algo?",
+      "respuesta": "La mayoría de nuestros sistemas funcionan en el navegador de tu PC, tablet o celular, sin instalar nada."
+    },
+    {
+      "pregunta": "¿Dónde están mis datos?",
+      "respuesta": "En servidores que administramos nosotros, con respaldos. No vendemos ni compartimos la información de tu empresa."
+    }
+  ]
+}

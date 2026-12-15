@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <div class="promo-bar" id="promo-bar" hidden></div>
   <header class="nav" id="top">
     <div class="wrap nav-in">
       <a href="#top" class="brand" aria-label="Arubit, inicio">
@@ -23,13 +24,14 @@
       </a>
       <nav class="links" id="menu" aria-label="Principal">
         <a href="#software">/software</a>
+        <a href="#servicios" data-nav="servicios" hidden>/servicios</a>
         <a href="#porque">/por-qué</a>
         <a href="#roadmap">/lo-que-viene</a>
         <a href="#preguntas">/preguntas</a>
         <a href="#contacto">/contacto</a>
       </nav>
       <div class="nav-cta">
-        <a href="#contacto" class="btn sm">Hablemos →</a>
+        <a href="#contacto" class="btn sm" data-t="boton_cabecera">Hablemos →</a>
         <button class="burger" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
@@ -42,12 +44,12 @@
       <div class="gridlines" aria-hidden="true"></div>
       <div class="wrap hero2-in">
         <div class="hero2-copy">
-          <p class="tag-line"><span class="dot"></span> <span data-empresa="eslogan">Software que trabaja por tu negocio</span></p>
-          <h1>Software para <span class="rotator" aria-live="off"><span id="rot">facturar</span><span class="caret" aria-hidden="true"></span></span><br>hecho en Ecuador.</h1>
-          <p class="lead" data-empresa="subtitulo">En Arubit desarrollamos sistemas a la medida y productos listos para usar: facturación, gestión, automatización e inteligencia artificial. Mira lo que tenemos disponible y lo que estamos construyendo.</p>
+          <p class="tag-line"><span class="dot"></span> <span data-t="portada_etiqueta">Software que trabaja por tu negocio</span></p>
+          <h1><span data-t="portada_titulo_inicio">Software para</span> <span class="rotator" aria-live="off"><span id="rot">facturar</span><span class="caret" aria-hidden="true"></span></span><br><span data-t="portada_titulo_fin">hecho en Ecuador.</span></h1>
+          <p class="lead" data-t="portada_subtitulo">En Arubit desarrollamos sistemas a la medida y productos listos para usar: facturación, gestión, automatización e inteligencia artificial. Mira lo que tenemos disponible y lo que estamos construyendo.</p>
           <div class="hero-ctas">
-            <a href="#software" class="btn lg">Explorar el software</a>
-            <a href="#contacto" class="btn ghost lg">Cotizar un proyecto</a>
+            <a href="#software" class="btn lg" data-t="portada_boton_1">Explorar el software</a>
+            <a href="#contacto" class="btn ghost lg" data-t="portada_boton_2">Cotizar un proyecto</a>
           </div>
           <dl class="counters" id="counters">
             <div><dt>programas</dt><dd data-n="todos">0</dd></div>
@@ -58,16 +60,16 @@
         <div class="hero2-visual" aria-hidden="true">
           <div class="win back"><div class="win-top"><i></i><i></i><i></i><span id="hv-name2"></span></div><div class="win-img" id="hv-2"></div></div>
           <div class="win front"><div class="win-top"><i></i><i></i><i></i><span id="hv-name">arubit</span></div><div class="win-img" id="hv-1"></div></div>
-          <div class="chip-float c1"><span class="ok">✓</span> Factura autorizada por el SRI</div>
-          <div class="chip-float c2"><b>✦</b> IA que responde con tus datos</div>
-          <div class="chip-float c3"><span class="pulse"></span> Nuevos prototipos cada mes</div>
+          <div class="chip-float c1"><span class="ok">✓</span> <span data-t="portada_chip_1">Factura autorizada por el SRI</span></div>
+          <div class="chip-float c2"><b>✦</b> <span data-t="portada_chip_2">IA que responde con tus datos</span></div>
+          <div class="chip-float c3"><span class="pulse"></span> <span data-t="portada_chip_3">Nuevos prototipos cada mes</span></div>
         </div>
       </div>
     </section>
 
     <!-- FRANJA -->
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-in">
+      <div class="marquee-in" id="franja">
         <span>Facturación electrónica</span><span>Inventarios</span><span>Punto de venta</span><span>Inteligencia artificial</span><span>Automatización</span><span>Apps web</span><span>Reportes</span><span>Sistemas a la medida</span>
         <span>Facturación electrónica</span><span>Inventarios</span><span>Punto de venta</span><span>Inteligencia artificial</span><span>Automatización</span><span>Apps web</span><span>Reportes</span><span>Sistemas a la medida</span>
       </div>
@@ -77,9 +79,9 @@
     <section class="sec showcase" id="destacado" hidden>
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker">[ software en acción ]</span>
-          <h2>Mira nuestros sistemas por dentro</h2>
-          <p>Cambia de pestaña para ver cada software.</p>
+          <span class="kicker" data-k="vitrina_etiqueta">[ software en acción ]</span>
+          <h2 data-t="vitrina_titulo">Mira nuestros sistemas por dentro</h2>
+          <p data-t="vitrina_texto">Cambia de pestaña para ver cada software.</p>
         </div>
         <div class="browser" id="browser">
           <div class="browser-bar">
@@ -111,9 +113,9 @@
     <section class="sec line" id="software">
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker">[ software ]</span>
-          <h2>Nuestro software</h2>
-          <p>Productos listos para usar, prototipos que ya puedes probar y lo que estamos construyendo.</p>
+          <span class="kicker" data-k="catalogo_etiqueta">[ software ]</span>
+          <h2 data-t="catalogo_titulo">Nuestro software</h2>
+          <p data-t="catalogo_texto">Productos listos para usar, prototipos que ya puedes probar y lo que estamos construyendo.</p>
         </div>
         <div class="toolbar">
           <label class="search">
@@ -133,14 +135,37 @@
       </div>
     </section>
 
+    <!-- OFERTAS -->
+    <section class="sec promos-sec" id="ofertas" hidden>
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="promos_etiqueta">[ promociones ]</span>
+          <h2 data-t="promos_titulo">Ofertas de este mes</h2>
+        </div>
+        <div class="promos" id="promos"></div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="sec line" id="servicios" hidden>
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="servicios_etiqueta">[ servicios ]</span>
+          <h2 data-t="servicios_titulo">Lo que hacemos por tu negocio</h2>
+          <p data-t="servicios_texto">Además de nuestros productos, construimos y cuidamos el software que tu empresa necesita.</p>
+        </div>
+        <div class="services" id="services"></div>
+      </div>
+    </section>
+
     <!-- POR QUÉ -->
     <section class="sec" id="porque">
       <div class="wrap">
         <div class="sec-head left">
-          <span class="kicker">[ por qué arubit ]</span>
-          <h2>Software que se entiende<br>y que funciona aquí.</h2>
+          <span class="kicker" data-k="porque_etiqueta">[ por qué arubit ]</span>
+          <h2 data-t="porque_titulo">Software que se entiende y que funciona aquí.</h2>
         </div>
-        <div class="why">
+        <div class="why" id="why">
           <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-11a7 7 0 0 1 14 0c0 6.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Hecho para Ecuador</h3><p>Pensado para el SRI, el RUC y la forma en que trabajan los negocios de aquí.</p></article>
           <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Pruébalo antes</h3><p>Publicamos prototipos para que veas y opines antes de que salga la versión final.</p></article>
           <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3>IA que sí sirve</h3><p>Asistentes que responden con los datos de tu empresa, en español y sin enviar tu información afuera.</p></article>
@@ -155,11 +180,11 @@
     <section class="sec line" id="sectores">
       <div class="wrap sectors-in">
         <div class="sec-head left">
-          <span class="kicker">[ sectores ]</span>
-          <h2>Para negocios de todo tipo</h2>
-          <p>Si tu caso no está en la lista, lo construimos a la medida.</p>
+          <span class="kicker" data-k="sectores_etiqueta">[ sectores ]</span>
+          <h2 data-t="sectores_titulo">Para negocios de todo tipo</h2>
+          <p data-t="sectores_texto">Si tu caso no está en la lista, lo construimos a la medida.</p>
         </div>
-        <ul class="sectors">
+        <ul class="sectors" id="sectors">
           <li>Comercio y tiendas</li><li>Restaurantes y cafeterías</li><li>Ferreterías y distribuidoras</li><li>Salud y consultorios</li>
           <li>Educación</li><li>Proveedores de internet</li><li>Servicios profesionales</li><li>Transporte y logística</li>
         </ul>
@@ -170,9 +195,9 @@
     <section class="sec" id="roadmap" hidden>
       <div class="wrap">
         <div class="sec-head left">
-          <span class="kicker">[ lo que viene ]</span>
-          <h2>En el laboratorio</h2>
-          <p>Prototipos y sistemas que estamos construyendo. Escríbenos si quieres probarlos primero.</p>
+          <span class="kicker" data-k="roadmap_etiqueta">[ lo que viene ]</span>
+          <h2 data-t="roadmap_titulo">En el laboratorio</h2>
+          <p data-t="roadmap_texto">Prototipos y sistemas que estamos construyendo. Escríbenos si quieres probarlos primero.</p>
         </div>
         <ol class="timeline" id="timeline"></ol>
       </div>
@@ -182,10 +207,10 @@
     <section class="sec line" id="proceso">
       <div class="wrap">
         <div class="sec-head left">
-          <span class="kicker">[ proceso ]</span>
-          <h2>Cómo trabajamos un proyecto a la medida</h2>
+          <span class="kicker" data-k="proceso_etiqueta">[ proceso ]</span>
+          <h2 data-t="proceso_titulo">Cómo trabajamos un proyecto a la medida</h2>
         </div>
-        <ol class="steps">
+        <ol class="steps" id="steps">
           <li class="reveal"><span>01</span><h3>Escuchamos</h3><p>Entendemos tu negocio y lo que necesitas resolver.</p></li>
           <li class="reveal"><span>02</span><h3>Prototipo</h3><p>Te mostramos un prototipo para que lo pruebes antes de construir.</p></li>
           <li class="reveal"><span>03</span><h3>Desarrollo</h3><p>Construimos por etapas y ves avances reales cada semana.</p></li>
@@ -198,10 +223,10 @@
     <section class="sec" id="preguntas">
       <div class="wrap narrow">
         <div class="sec-head">
-          <span class="kicker">[ preguntas ]</span>
-          <h2>Preguntas frecuentes</h2>
+          <span class="kicker" data-k="preguntas_etiqueta">[ preguntas ]</span>
+          <h2 data-t="preguntas_titulo">Preguntas frecuentes</h2>
         </div>
-        <div class="faq">
+        <div class="faq" id="faq">
           <details><summary>¿Qué diferencia hay entre «Disponible», «Prototipo» y «En desarrollo»?</summary><p>Disponible es un sistema listo para usar hoy. Prototipo es una versión que ya puedes ver y probar, pero todavía estamos mejorando. En desarrollo es algo que estamos construyendo y que pronto mostraremos.</p></details>
           <details><summary>¿Puedo probar un prototipo?</summary><p>Sí. Abre el software que te interesa y pulsa «Me interesa» o «Probar demo». Te damos acceso y nos ayudas con tu opinión.</p></details>
           <details><summary>¿Hacen sistemas a la medida?</summary><p>Sí. Cuéntanos qué necesitas por WhatsApp y te preparamos una propuesta con un prototipo para que lo veas antes de empezar.</p></details>
@@ -211,14 +236,32 @@
       </div>
     </section>
 
+    <!-- DESCARGAS -->
+    <section class="sec line" id="descargas" hidden>
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="documentos_etiqueta">[ descargas ]</span>
+          <h2 data-t="documentos_titulo">Catálogos y fichas</h2>
+          <p data-t="documentos_texto">Descarga la información de nuestros sistemas en PDF.</p>
+        </div>
+        <div class="docs" id="docs"></div>
+      </div>
+    </section>
+
     <!-- CONTACTO -->
     <section class="sec cta" id="contacto">
       <div class="wrap cta-in">
         <div>
-          <span class="kicker">[ contacto ]</span>
-          <h2>¿Tienes una idea o necesitas un sistema?</h2>
-          <p>Cuéntanos y te respondemos por WhatsApp.</p>
-          <p class="contact-extra"><span data-empresa="correo"></span> <span data-empresa="ciudad">Sucúa, Ecuador</span></p>
+          <span class="kicker" data-k="contacto_etiqueta">[ contacto ]</span>
+          <h2 data-t="contacto_titulo">¿Tienes una idea o necesitas un sistema?</h2>
+          <p data-t="contacto_texto">Cuéntanos y te respondemos por WhatsApp.</p>
+          <ul class="contact-list">
+            <li data-c-wrap hidden><span class="ci">@</span><a id="c-mail" href="#"><span data-c="correo"></span></a></li>
+            <li data-c-wrap hidden><span class="ci">☎</span><span data-c="telefono"></span></li>
+            <li data-c-wrap hidden><span class="ci">⌖</span><span data-c="direccion"></span></li>
+            <li data-c-wrap><span class="ci">◎</span><span data-c="ciudad">Sucúa, Ecuador</span></li>
+            <li data-c-wrap hidden><span class="ci">◷</span><span data-c="horario"></span></li>
+          </ul>
         </div>
         <form class="form" id="lead">
           <label>Nombre<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
@@ -226,7 +269,7 @@
             <select name="interes" id="interes"><option>Un software a la medida</option></select>
           </label>
           <label>Mensaje (opcional)<textarea name="mensaje" rows="3" placeholder="Cuéntanos brevemente"></textarea></label>
-          <button class="btn lg block" type="submit">Escribir por WhatsApp →</button>
+          <button class="btn lg block" type="submit" data-t="contacto_boton">Escribir por WhatsApp →</button>
         </form>
       </div>
     </section>
@@ -236,9 +279,10 @@
     <div class="wrap foot-grid">
       <div>
         <a href="#top" class="brand"><span class="logo" aria-hidden="true"><b>[</b><i></i><b>]</b></span><span class="brand-name">arubit</span></a>
-        <p>Desarrollo de software · <span data-empresa="ciudad">Sucúa, Ecuador</span></p>
+        <p><span data-t="pie_descripcion">Desarrollo de software</span> · <span data-c="ciudad">Sucúa, Ecuador</span></p>
+        <div class="social" id="social" hidden></div>
       </div>
-      <nav aria-label="Pie de página"><a href="#software">Software</a><a href="#porque">Por qué Arubit</a><a href="#roadmap">Lo que viene</a><a href="#contacto">Contacto</a></nav>
+      <nav aria-label="Pie de página"><a href="#software">Software</a><a href="#porque">Por qué Arubit</a><a href="#roadmap">Lo que viene</a><a href="#contacto">Contacto</a><a href="#" data-app hidden>Ingresar al sistema</a></nav>
       <p class="muted">© <span data-year></span> Arubit</p>
     </div>
   </footer>

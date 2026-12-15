@@ -16,14 +16,24 @@ npm run admin          # panel en http://127.0.0.1:8001/admin/
 npm start              # página pública en http://localhost:8000/
 ```
 
-En el panel:
+El panel tiene un menú lateral, igual que el de Arulink:
 
-- **Software**: crea, edita, ordena (↑ ↓), oculta o elimina cada programa.
-  Cada uno tiene nombre, categoría, estado (*Disponible*, *Prototipo* o
-  *En desarrollo*), resumen, descripción, funciones, imagen principal, hasta
-  12 capturas del prototipo, enlace a demo, enlace a video, precio y ficha PDF.
-- **Datos de la web**: titular de la portada, WhatsApp, correo y ciudad.
-- **Contraseña** y **Salir**.
+- **Dashboard**: números del contenido publicado y accesos rápidos.
+- **Software**: crea, edita, ordena (↑ ↓), oculta o elimina cada programa:
+  estado (*Disponible*, *Prototipo* o *En desarrollo*), resumen, descripción,
+  para quién es, funciones, beneficios, preguntas, plataformas, etiquetas,
+  imagen principal, hasta 12 capturas, demo, video, precio, lanzamiento y
+  ficha PDF.
+- **Promociones**: ofertas con vigencia automática, en la barra superior, en
+  la sección «Ofertas» o en la página de un software.
+- **Servicios**: lo que ofrece Arubit además de sus productos.
+- **Textos de la página**: titulares, etiquetas, razones, pasos, sectores y
+  preguntas frecuentes de toda la web.
+- **Imágenes**: logo, ícono de la pestaña e imagen de la portada.
+- **Documentos**: PDF públicos para la sección «Descargas».
+- **Contacto y redes**: WhatsApp, teléfono, correo, dirección, horario,
+  redes sociales y enlace de acceso a clientes.
+- **Configuración**: cuenta, cambio de contraseña y cierre de sesión.
 
 Si olvidas la contraseña: `npm run admin:reset` (solo en la máquina del panel).
 
@@ -33,12 +43,12 @@ Si olvidas la contraseña: `npm run admin:reset` (solo en la máquina del panel)
 index.html            Página pública (portada, software, servicios, proceso, contacto)
 css/styles.css        Estilos de la página pública
 js/main.js            Carga el catálogo y los datos desde content/*.json
-content/software.json Catálogo de software (lo escribe el panel)
-content/empresa.json  Textos y contacto (lo escribe el panel)
+content/*.json        Software, promociones, servicios, textos, imágenes,
+                      documentos y contacto (los escribe el panel)
 assets/img/           Imágenes incluidas en el repositorio
 assets/uploads/       Imágenes subidas desde el panel
 assets/documentos/    PDFs subidos desde el panel
-admin/                Panel: login + editor de software
+admin/                Panel: login + módulos de contenido
 server/admin-server.js   Panel y API de escritura (solo 127.0.0.1:8001)
 server/public-server.js  Página pública de solo lectura (0.0.0.0:8000)
 server/auth/          Contraseñas Argon2id, sesiones, límites de intentos y auditoría

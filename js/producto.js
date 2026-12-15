@@ -46,6 +46,17 @@
     navWa.target = "_blank";
     navWa.rel = "noopener";
 
+    var promo = A.datos.promociones.filter(function (x) { return x.software === item.id; })[0];
+    if (promo) {
+      var pp = $("#p-promo");
+      pp.href = A.waLink("Hola Arubit, me interesa la promoción «" + promo.titulo + "» de " + item.nombre + ".");
+      pp.target = "_blank";
+      pp.rel = "noopener";
+      pp.appendChild(el("b", null, promo.titulo));
+      if (promo.descripcion) pp.appendChild(el("span", null, promo.descripcion));
+      pp.hidden = false;
+    }
+
     if (item.precio) {
       $("#p-price").textContent = item.precio;
       show("#p-price");

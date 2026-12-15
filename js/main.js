@@ -13,10 +13,11 @@
   var texto = "";
 
   // ---------- Palabra que rota en el titular ----------
-  (function rotar() {
-    var palabras = ["facturar", "vender más", "automatizar", "crecer", "decidir con datos"];
+  function rotar(palabras) {
     var nodo = $("#rot");
-    if (!nodo || A.reduce) return;
+    if (!nodo || !palabras.length) return;
+    nodo.textContent = palabras[0];
+    if (A.reduce || palabras.length < 2) return;
     var i = 0;
     function escribir(palabra, n, borrar) {
       nodo.textContent = palabra.slice(0, n);
@@ -27,7 +28,152 @@
       setTimeout(function () { escribir(palabras[i], 1); }, 250);
     }
     setTimeout(function () { escribir(palabras[0], palabras[0].length, true); }, 2200);
-  })();
+  }
+
+  var comas = function (v) { return String(v || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean); };
+  var pares = function (v, a, b) {
+    return (Array.isArray(v) ? v : []).filter(function (x) { return x && (x[a] || x[b]); });
+  };
+
+  // ---------- Secciones que se editan desde «Textos de la página» ----------
+  function franja(t) {
+    var palabras = comas(t.franja);
+    if (!palabras.length) return;
+    var box = $("#franja");
+    box.textContent = "";
+    palabras.concat(palabras).forEach(function (w) { box.appendChild(el("span", null, w)); });
+  }
+
+  function porque(t) {
+    var lista = pares(t.porque, "titulo", "texto");
+    if (!lista.length) return;
+    var box = $("#why");
+    var iconos = $$(".ic", box).map(function (n) { return n.cloneNode(true); });
+    box.textContent = "";
+    lista.forEach(function (r, i) {
+      var art = el("article", "reveal");
+      if (iconos.length) art.appendChild(iconos[i % iconos.length].cloneNode(true));
+      art.appendChild(el("h3", null, r.titulo));
+      art.appendChild(el("p", null, r.texto));
+      box.appendChild(art);
+    });
+  }
+
+  function sectores(t) {
+    var lista = comas(t.sectores);
+    if (!lista.length) return;
+    var ul = $("#sectors");
+    ul.textContent = "";
+    lista.forEach(function (x) { ul.appendChild(el("li", null, x)); });
+  }
+
+  function pasos(t) {
+    var lista = pares(t.pasos, "titulo", "texto");
+    if (!lista.length) return;
+    var ol = $("#steps");
+    ol.textContent = "";
+    lista.forEach(function (r, i) {
+      var li = el("li", "reveal");
+      li.appendChild(el("span", null, String(i + 1).padStart(2, "0")));
+      li.appendChild(el("h3", null, r.titulo));
+      li.appendChild(el("p", null, r.texto));
+      ol.appendChild(li);
+    });
+  }
+
+  function preguntas(t) {
+    var lista = pares(t.preguntas, "pregunta", "respuesta");
+    if (!lista.length) return;
+    var box = $("#faq");
+    box.textContent = "";
+    lista.forEach(function (r) {
+      var d = el("details");
+      d.appendChild(el("summary", null, r.pregunta));
+      d.appendChild(el("p", null, r.respuesta));
+      box.appendChild(d);
+    });
+  }
+
+  // ---------- Ofertas, servicios y descargas (módulos del panel) ----------
+  var PROMO_ICONOS = { rayo: "⚡", regalo: "🎁", estrella: "★", escudo: "🛡" };
+
+  function ofertas(promos, nombres) {
+    var lista = promos.filter(function (p) { return p.mostrar_seccion !== false; });
+    if (!lista.length) return;
+    var box = $("#promos");
+    box.textContent = "";
+    lista.forEach(function (p) {
+      var card = el("article", "promo reveal");
+      card.appendChild(el("span", "promo-ic", PROMO_ICONOS[p.icono] || "⚡"));
+      var body = el("div", "promo-body");
+      if (p.software && nombres[p.software]) body.appendChild(el("span", "cat", nombres[p.software]));
+      body.appendChild(el("h3", null, p.titulo));
+      if (p.descripcion) body.appendChild(el("p", null, p.descripcion));
+      if (p.fecha_fin) body.appendChild(el("small", "promo-until", "Válido hasta el " + fechaLarga(p.fecha_fin)));
+      card.appendChild(body);
+      card.appendChild(A.link(p.boton_texto || "La quiero →", A.promoHref(p), "btn sm"));
+      box.appendChild(card);
+    });
+    $("#ofertas").hidden = false;
+  }
+
+  function fechaLarga(iso) {
+    var d = String(iso).split("-").map(Number);
+    return new Date(d[0], d[1] - 1, d[2]).toLocaleDateString("es-EC", { day: "numeric", month: "long" });
+  }
+
+  var SERV_ICONOS = { codigo: "</>", web: "◍", movil: "▯", ia: "✦", nube: "☁", soporte: "☏", datos: "▤", automatizacion: "⟳" };
+
+  function servicios(lista) {
+    if (!lista.length) return;
+    var box = $("#services");
+    box.textContent = "";
+    lista.forEach(function (s) {
+      var card = el("article", "service reveal");
+      var src = A.safeSrc(s.imagen);
+      if (src) {
+        var img = el("img", "service-img");
+        img.src = src;
+        img.alt = "";
+        img.loading = "lazy";
+        card.appendChild(img);
+      } else card.appendChild(el("span", "service-ic", SERV_ICONOS[s.icono] || "</>"));
+      card.appendChild(el("h3", null, s.titulo));
+      if (s.descripcion) card.appendChild(el("p", null, s.descripcion));
+      if ((s.caracteristicas || []).length) {
+        var ul = el("ul", "service-list");
+        s.caracteristicas.forEach(function (c) { ul.appendChild(el("li", null, c)); });
+        card.appendChild(ul);
+      }
+      var href = s.boton_url && (/^#[\w-]+$/.test(s.boton_url) || /^\/[\w./-]+$/.test(s.boton_url) || A.safeHref(s.boton_url) || /^(mailto|tel):/i.test(s.boton_url))
+        ? s.boton_url
+        : A.waLink("Hola Arubit, me interesa el servicio «" + s.titulo + "».");
+      card.appendChild(A.link(s.boton_texto || "Me interesa →", href, "service-cta"));
+      box.appendChild(card);
+    });
+    $("#servicios").hidden = false;
+    var nav = $('[data-nav="servicios"]');
+    if (nav) nav.hidden = false;
+  }
+
+  function descargas(docs) {
+    if (!docs.length) return;
+    var box = $("#docs");
+    box.textContent = "";
+    docs.forEach(function (d) {
+      var a = A.link("", d.archivo, "doc reveal");
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.appendChild(el("span", "doc-ic", "PDF"));
+      var body = el("span", "doc-body");
+      body.appendChild(el("strong", null, d.titulo));
+      if (d.descripcion) body.appendChild(el("small", null, d.descripcion));
+      a.appendChild(body);
+      a.appendChild(el("span", "doc-go", "Descargar ↓"));
+      box.appendChild(a);
+    });
+    $("#descargas").hidden = false;
+  }
 
   // ---------- Contadores ----------
   function contar(n) {
@@ -60,6 +206,13 @@
   }
 
   function portada(lista) {
+    var propia = A.safeSrc(A.datos.imagenes.portada);
+    if (propia) {
+      fondo($("#hv-1"), propia);
+      $(".hero2-visual .win.back").hidden = true;
+      $("#hv-name").textContent = "arubit";
+      return;
+    }
     if (!lista.length) return;
     var a = lista[0];
     var b = lista[1] || lista[0];
@@ -293,6 +446,19 @@
     items.forEach(function (i) { if (n[i.estado] != null) n[i.estado]++; });
     n.camino = n.prototipo + n.desarrollo;
     contar(n);
+    var t = A.datos.textos || {};
+    var palabras = comas(t.portada_palabras);
+    rotar(palabras.length ? palabras : ["facturar", "vender más", "automatizar", "crecer", "decidir con datos"]);
+    franja(t);
+    porque(t);
+    sectores(t);
+    pasos(t);
+    preguntas(t);
+    var nombres = {};
+    items.forEach(function (i) { nombres[i.id] = i.nombre; });
+    ofertas(A.datos.promociones, nombres);
+    servicios(A.datos.servicios);
+    descargas(A.datos.documentos);
     portada(items);
     vitrinaIniciar(items);
     pintarCatalogo();
@@ -301,7 +467,8 @@
     var sel = $("#interes");
     sel.textContent = "";
     items.forEach(function (i) { sel.appendChild(el("option", null, i.nombre)); });
-    sel.appendChild(el("option", null, "Un software a la medida"));
+    A.datos.servicios.forEach(function (s) { sel.appendChild(el("option", null, s.titulo)); });
+    if (!A.datos.servicios.some(function (s) { return /medida/i.test(s.titulo); })) sel.appendChild(el("option", null, "Un software a la medida"));
     sel.appendChild(el("option", null, "Otro"));
     var pedido = new URLSearchParams(location.search).get("interes");
     if (pedido) Array.prototype.forEach.call(sel.options, function (o) { if (o.text === pedido) o.selected = true; });

@@ -68,7 +68,12 @@ const ALLOWED_HOSTS = new Set([
 
 const FILES = {
   software: "software.json",
-  empresa: "empresa.json",
+  promociones: "promociones.json",
+  servicios: "servicios.json",
+  textos: "textos.json",
+  imagenes: "imagenes.json",
+  documentos: "documentos.json",
+  contacto: "contacto.json",
 };
 
 const MIME = {
@@ -281,29 +286,209 @@ function validateSoftware(data) {
   return { items };
 }
 
-function validateEmpresa(data) {
-  if (!isObject(data)) throw new ApiError(422, "VALIDATION_ERROR", "Datos no válidos.");
-  const whatsapp = text(data.whatsapp).replace(/\D/g, "");
-  if (whatsapp && (whatsapp.length < 9 || whatsapp.length > 15)) {
-    throw invalid("whatsapp", "Escribe el número con código de país, por ejemplo 593991234567.");
+function orderValue(value, fallback) {
+  const raw = Number(value);
+  return Number.isFinite(raw) ? Math.min(9999, Math.max(0, Math.round(raw))) : fallback;
+}
+
+function itemsList(data, label, max) {
+  if (!isObject(data) || !Array.isArray(data.items)) {
+    throw new ApiError(422, "VALIDATION_ERROR", `El archivo de ${label} no tiene el formato esperado.`);
   }
+  if (data.items.length > max) {
+    throw new ApiError(422, "VALIDATION_ERROR", `No se pueden guardar más de ${max} ${label}.`);
+  }
+  return data.items;
+}
+
+function oneOf(value, field, allowed, fallback) {
+  const result = text(value || fallback);
+  if (!allowed.includes(result)) throw invalid(field, "Selecciona una opción válida.");
+  return result;
+}
+
+const PROMO_ICONOS = ["rayo", "regalo", "estrella", "escudo"];
+
+function validatePromociones(data) {
+  const items = itemsList(data, "promociones", 50);
+  return {
+    items: items.map((item, index) => {
+      if (!isObject(item)) throw invalid(`items.${index}`, "Elemento no válido.");
+      const p = `items.${index}.`;
+      const fecha_inicio = validateDate(item.fecha_inicio, `${p}fecha_inicio`);
+      const fecha_fin = validateDate(item.fecha_fin, `${p}fecha_fin`);
+      if (fecha_inicio && fecha_fin && fecha_fin < fecha_inicio) {
+        throw invalid(`${p}fecha_fin`, "La fecha final no puede ser anterior al inicio.");
+      }
+      return {
+        titulo: cleanText(item.titulo, `${p}titulo`, 100),
+        descripcion: cleanText(item.descripcion, `${p}descripcion`, 500, false),
+        icono: oneOf(item.icono, `${p}icono`, PROMO_ICONOS, "rayo"),
+        software: slugify(item.software),
+        boton_texto: cleanText(item.boton_texto, `${p}boton_texto`, 60, false),
+        activa: item.activa !== false,
+        fecha_inicio,
+        fecha_fin,
+        mostrar_barra: item.mostrar_barra === true,
+        mostrar_seccion: item.mostrar_seccion !== false,
+        orden: orderValue(item.orden, index + 1),
+      };
+    }),
+  };
+}
+
+const SERVICIO_ICONOS = ["codigo", "web", "movil", "ia", "nube", "soporte", "datos", "automatizacion"];
+
+function validateServicios(data) {
+  const items = itemsList(data, "servicios", 30);
+  return {
+    items: items.map((item, index) => {
+      if (!isObject(item)) throw invalid(`items.${index}`, "Elemento no válido.");
+      const p = `items.${index}.`;
+      return {
+        titulo: cleanText(item.titulo, `${p}titulo`, 100),
+        descripcion: cleanText(item.descripcion, `${p}descripcion`, 700, false),
+        icono: oneOf(item.icono, `${p}icono`, SERVICIO_ICONOS, "codigo"),
+        imagen: safePath(item.imagen, `${p}imagen`, UPLOAD_FOLDERS),
+        caracteristicas: cleanArray(item.caracteristicas, `${p}caracteristicas`, 12, 160),
+        boton_texto: cleanText(item.boton_texto, `${p}boton_texto`, 60, false),
+        boton_url: safeLink(item.boton_url, `${p}boton_url`, false),
+        activo: item.activo !== false,
+        orden: orderValue(item.orden, index + 1),
+      };
+    }),
+  };
+}
+
+function validateDocumentos(data) {
+  const items = itemsList(data, "documentos", 100);
+  return {
+    items: items.map((item, index) => {
+      if (!isObject(item)) throw invalid(`items.${index}`, "Elemento no válido.");
+      const p = `items.${index}.`;
+      const archivo = safePath(item.archivo, `${p}archivo`, DOC_FOLDERS);
+      if (!archivo || !/\.pdf$/i.test(archivo)) throw invalid(`${p}archivo`, "Sube un archivo PDF.");
+      return {
+        titulo: cleanText(item.titulo, `${p}titulo`, 140),
+        descripcion: cleanText(item.descripcion, `${p}descripcion`, 500, false),
+        archivo,
+        fecha: validateDate(item.fecha, `${p}fecha`),
+        publico: item.publico !== false,
+      };
+    }),
+  };
+}
+
+function validateImagenes(data) {
+  if (!isObject(data)) throw new ApiError(422, "VALIDATION_ERROR", "El archivo de imágenes no tiene el formato esperado.");
+  const allowed = ["/assets/uploads/"];
+  return {
+    logo: safePath(data.logo, "logo", allowed),
+    favicon: safePath(data.favicon, "favicon", allowed),
+    portada: safePath(data.portada, "portada", allowed),
+  };
+}
+
+function validateContacto(data) {
+  if (!isObject(data)) throw new ApiError(422, "VALIDATION_ERROR", "El archivo de contacto no tiene el formato esperado.");
+  const whatsapp = text(data.whatsapp).replace(/\D/g, "");
+  if (!/^\d{9,15}$/.test(whatsapp)) {
+    throw invalid("whatsapp", "Escribe el número con código de país, solo dígitos. Ej.: 593991234567.");
+  }
+  const telefono = cleanText(data.telefono, "telefono", 30, false);
+  if (telefono && !/^[+\d\s().-]{7,30}$/.test(telefono)) throw invalid("telefono", "Usa un teléfono válido.");
   const correo = cleanText(data.correo, "correo", 254, false);
   if (correo && !emailValid(correo)) throw invalid("correo", "Correo no válido.");
+  const social = (field) => {
+    const value = cleanText(data[field], field, 300, false);
+    if (value && !/^https:\/\//i.test(value)) throw invalid(field, "Usa un enlace que empiece con https://.");
+    return value;
+  };
   return {
-    eslogan: cleanText(data.eslogan, "eslogan", 120, false),
-    titular: cleanText(data.titular, "titular", 140, false),
-    subtitulo: cleanText(data.subtitulo, "subtitulo", 400, false),
     whatsapp,
     mensaje_whatsapp: cleanText(data.mensaje_whatsapp, "mensaje_whatsapp", 300, false),
+    telefono,
     correo,
+    direccion: cleanText(data.direccion, "direccion", 180, false),
     ciudad: cleanText(data.ciudad, "ciudad", 80, false),
-    appUrl: safeLink(data.appUrl, "appUrl", false),
+    horario: cleanText(data.horario, "horario", 120, false),
+    facebook: social("facebook"),
+    instagram: social("instagram"),
+    tiktok: social("tiktok"),
+    linkedin: social("linkedin"),
+    youtube: social("youtube"),
+    appUrl: social("appUrl"),
   };
+}
+
+// Textos fijos de la página. Todo es opcional: lo vacío conserva el texto del HTML.
+const TEXTOS_CAMPOS = {
+  boton_cabecera: 40,
+  portada_etiqueta: 80,
+  portada_titulo_inicio: 60,
+  portada_palabras: 300,
+  portada_titulo_fin: 60,
+  portada_subtitulo: 400,
+  portada_boton_1: 50,
+  portada_boton_2: 50,
+  portada_chip_1: 60,
+  portada_chip_2: 60,
+  portada_chip_3: 60,
+  franja: 400,
+  vitrina_etiqueta: 60,
+  vitrina_titulo: 120,
+  vitrina_texto: 200,
+  catalogo_etiqueta: 60,
+  catalogo_titulo: 120,
+  catalogo_texto: 300,
+  promos_etiqueta: 60,
+  promos_titulo: 120,
+  servicios_etiqueta: 60,
+  servicios_titulo: 120,
+  servicios_texto: 300,
+  porque_etiqueta: 60,
+  porque_titulo: 120,
+  sectores_etiqueta: 60,
+  sectores_titulo: 120,
+  sectores_texto: 300,
+  sectores: 600,
+  roadmap_etiqueta: 60,
+  roadmap_titulo: 120,
+  roadmap_texto: 300,
+  proceso_etiqueta: 60,
+  proceso_titulo: 120,
+  preguntas_etiqueta: 60,
+  preguntas_titulo: 120,
+  documentos_etiqueta: 60,
+  documentos_titulo: 120,
+  documentos_texto: 300,
+  contacto_etiqueta: 60,
+  contacto_titulo: 120,
+  contacto_texto: 300,
+  contacto_boton: 50,
+  pie_descripcion: 120,
+};
+
+function validateTextos(data) {
+  if (!isObject(data)) throw new ApiError(422, "VALIDATION_ERROR", "El archivo de textos no tiene el formato esperado.");
+  const result = {};
+  for (const [key, max] of Object.entries(TEXTOS_CAMPOS)) {
+    result[key] = cleanText(data[key], key, max, false);
+  }
+  result.porque = cleanPairsList(data.porque, "porque", "titulo", "texto", 9, 80, 240);
+  result.pasos = cleanPairsList(data.pasos, "pasos", "titulo", "texto", 8, 80, 240);
+  result.preguntas = cleanPairsList(data.preguntas, "preguntas", "pregunta", "respuesta", 20, 200, 1000);
+  return result;
 }
 
 const VALIDATORS = {
   software: validateSoftware,
-  empresa: validateEmpresa,
+  promociones: validatePromociones,
+  servicios: validateServicios,
+  textos: validateTextos,
+  imagenes: validateImagenes,
+  documentos: validateDocumentos,
+  contacto: validateContacto,
 };
 
 function json(res, status, payload) {
@@ -391,7 +576,7 @@ async function readContent(key) {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
     // Archivo que aún no existe: se crea con una estructura vacía.
-    raw = key === "software" ? '{\n  "items": []\n}\n' : "{}\n";
+    raw = ["software", "promociones", "servicios", "documentos"].includes(key) ? '{\n  "items": []\n}\n' : "{}\n";
     await fs.writeFile(file, raw, { flag: "wx" }).catch(() => {});
   }
   let data;

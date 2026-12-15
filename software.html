@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="product-page">
+  <div class="promo-bar" id="promo-bar" hidden></div>
   <header class="nav" id="top">
     <div class="wrap nav-in">
       <a href="index.html" class="brand" aria-label="Arubit, inicio">
@@ -44,6 +45,7 @@
           <div class="plats big" id="p-plats"></div>
           <div class="hero-ctas left" id="p-ctas"></div>
           <p class="p-price" id="p-price" hidden></p>
+          <a class="p-promo" id="p-promo" hidden></a>
         </div>
         <div class="p-gallery">
           <button type="button" class="p-main" id="p-main" aria-label="Ampliar captura"><img id="p-img" alt=""><span class="zoom" aria-hidden="true">⤢ ampliar</span></button>
@@ -117,9 +119,10 @@
     <div class="wrap foot-grid">
       <div>
         <a href="index.html" class="brand"><span class="logo" aria-hidden="true"><b>[</b><i></i><b>]</b></span><span class="brand-name">arubit</span></a>
-        <p>Desarrollo de software · <span data-empresa="ciudad">Sucúa, Ecuador</span></p>
+        <p><span data-t="pie_descripcion">Desarrollo de software</span> · <span data-c="ciudad">Sucúa, Ecuador</span></p>
+        <div class="social" id="social" hidden></div>
       </div>
-      <nav aria-label="Pie de página"><a href="index.html#software">Software</a><a href="index.html#porque">Por qué Arubit</a><a href="index.html#contacto">Contacto</a></nav>
+      <nav aria-label="Pie de página"><a href="index.html#software">Software</a><a href="index.html#porque">Por qué Arubit</a><a href="index.html#contacto">Contacto</a><a href="#" data-app hidden>Ingresar al sistema</a></nav>
       <p class="muted">© <span data-year></span> Arubit</p>
     </div>
   </footer>
