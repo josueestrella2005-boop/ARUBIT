@@ -3,255 +3,248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arubit · Facturación electrónica con IA para tu negocio en Ecuador</title>
-  <meta name="description" content="Arubit es el sistema de facturación electrónica autorizado por el SRI con inventario, punto de venta, caja, reportes y un asistente de IA que responde con los datos de tu negocio.">
-  <meta name="theme-color" content="#0b1630">
-  <meta property="og:title" content="Arubit · Facturación electrónica con IA">
-  <meta property="og:description" content="Factura electrónicamente, controla tu inventario y pregúntale a la IA cómo va tu negocio.">
+  <title>Arubit · Desarrollo de software en Ecuador</title>
+  <meta name="description" content="Arubit desarrolla software a la medida y productos listos para usar: facturación electrónica, gestión, automatización e inteligencia artificial.">
+  <meta name="theme-color" content="#070b16">
+  <meta property="og:title" content="Arubit · Desarrollo de software">
+  <meta property="og:description" content="Software a la medida y productos listos para usar para negocios de Ecuador.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <div class="promo-bar" id="promo-bar" hidden></div>
   <header class="nav" id="top">
     <div class="wrap nav-in">
       <a href="#top" class="brand" aria-label="Arubit, inicio">
-        <span class="logo"><span class="br">[</span><span class="bit"></span><span class="br">]</span></span>
-        <span class="brand-name">arubit</span>
+        <span class="logo" aria-hidden="true"><b>[</b><i></i><b>]</b></span><span class="brand-name">arubit</span>
       </a>
       <nav class="links" id="menu" aria-label="Principal">
-        <a href="#funciones">Funciones</a>
-        <a href="#ia">Asistente IA</a>
-        <a href="#seguridad">Seguridad</a>
-        <a href="#planes">Planes</a>
-        <a href="#preguntas">Preguntas</a>
+        <a href="#software">/software</a>
+        <a href="#servicios" data-nav="servicios" hidden>/servicios</a>
+        <a href="#porque">/por-qué</a>
+        <a href="#roadmap">/lo-que-viene</a>
+        <a href="#preguntas">/preguntas</a>
+        <a href="#contacto">/contacto</a>
       </nav>
       <div class="nav-cta">
-        <a href="#" class="btn ghost sm" data-login>Ingresar</a>
-        <a href="#contacto" class="btn sm">Pedir demo</a>
-        <button class="burger" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+        <a href="#contacto" class="btn sm" data-t="boton_cabecera">Hablemos →</a>
+        <button class="burger" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="wrap hero-in">
-        <div class="hero-copy">
-          <span class="pill"><span class="dot"></span> Facturación electrónica autorizada por el SRI</span>
-          <h1>Factura, cobra y <span class="hl">entiende tu negocio</span> en un solo lugar.</h1>
-          <p class="lead">Arubit es el sistema de facturación para negocios de Ecuador: comprobantes electrónicos, inventario, punto de venta y caja, con un asistente de IA que te responde con los números reales de tu empresa.</p>
+    <!-- PORTADA -->
+    <section class="hero2">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="gridlines" aria-hidden="true"></div>
+      <div class="wrap hero2-in">
+        <div class="hero2-copy">
+          <p class="tag-line"><span class="dot"></span> <span data-t="portada_etiqueta">Software que trabaja por tu negocio</span></p>
+          <h1><span data-t="portada_titulo_inicio">Software para</span> <span class="rotator" aria-live="off"><span id="rot">facturar</span><span class="caret" aria-hidden="true"></span></span><br><span data-t="portada_titulo_fin">hecho en Ecuador.</span></h1>
+          <p class="lead" data-t="portada_subtitulo">En Arubit desarrollamos sistemas a la medida y productos listos para usar: facturación, gestión, automatización e inteligencia artificial. Mira lo que tenemos disponible y lo que estamos construyendo.</p>
           <div class="hero-ctas">
-            <a href="#contacto" class="btn lg">Prueba gratis</a>
-            <a href="#funciones" class="btn ghost lg">Ver funciones</a>
+            <a href="#software" class="btn lg" data-t="portada_boton_1">Explorar el software</a>
+            <a href="#contacto" class="btn ghost lg" data-t="portada_boton_2">Cotizar un proyecto</a>
           </div>
-          <ul class="hero-points">
-            <li>Sin instalar nada</li>
-            <li>Funciona en PC y celular</li>
-            <li>Soporte local en español</li>
-          </ul>
+          <dl class="counters" id="counters">
+            <div><dt>programas</dt><dd data-n="todos">0</dd></div>
+            <div><dt>disponibles</dt><dd data-n="disponible">0</dd></div>
+            <div><dt>en camino</dt><dd data-n="camino">0</dd></div>
+          </dl>
         </div>
+        <div class="hero2-visual" aria-hidden="true">
+          <div class="win back"><div class="win-top"><i></i><i></i><i></i><span id="hv-name2"></span></div><div class="win-img" id="hv-2"></div></div>
+          <div class="win front"><div class="win-top"><i></i><i></i><i></i><span id="hv-name">arubit</span></div><div class="win-img" id="hv-1"></div></div>
+          <div class="chip-float c1"><span class="ok">✓</span> <span data-t="portada_chip_1">Factura autorizada por el SRI</span></div>
+          <div class="chip-float c2"><b>✦</b> <span data-t="portada_chip_2">IA que responde con tus datos</span></div>
+          <div class="chip-float c3"><span class="pulse"></span> <span data-t="portada_chip_3">Nuevos prototipos cada mes</span></div>
+        </div>
+      </div>
+    </section>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="mock">
-            <div class="mock-top"><i></i><i></i><i></i><span>app.arubit.com</span></div>
-            <div class="mock-body">
-              <aside class="mock-side">
-                <div class="ms-logo"><b>[</b><em></em><b>]</b></div>
-                <span class="on"></span><span></span><span></span><span></span><span></span><span></span>
-              </aside>
-              <div class="mock-main">
-                <div class="kpis">
-                  <div><small>Ventas del mes</small><strong data-count="359.04">$0</strong><em class="up">+100%</em></div>
-                  <div><small>Facturas emitidas</small><strong data-count="4" data-int>0</strong><em>autorizadas</em></div>
-                  <div><small>Por cobrar</small><strong data-count="628.32">$0</strong><em>0 vencido</em></div>
-                </div>
-                <div class="chart">
-                  <span style="--h:38%"></span><span style="--h:52%"></span><span style="--h:44%"></span><span style="--h:66%"></span><span style="--h:58%"></span><span style="--h:80%"></span><span style="--h:92%" class="now"></span>
-                </div>
-                <div class="chat">
-                  <p class="q">¿Cómo van mis ventas este mes?</p>
-                  <p class="a"><b>✦</b> <span class="typing" data-text="Vas $179,52 arriba del mes pasado. ¡Buen mes!"></span></p>
-                </div>
+    <!-- FRANJA -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-in" id="franja">
+        <span>Facturación electrónica</span><span>Inventarios</span><span>Punto de venta</span><span>Inteligencia artificial</span><span>Automatización</span><span>Apps web</span><span>Reportes</span><span>Sistemas a la medida</span>
+        <span>Facturación electrónica</span><span>Inventarios</span><span>Punto de venta</span><span>Inteligencia artificial</span><span>Automatización</span><span>Apps web</span><span>Reportes</span><span>Sistemas a la medida</span>
+      </div>
+    </div>
+
+    <!-- VENTANAS DE SOFTWARE -->
+    <section class="sec showcase" id="destacado" hidden>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker" data-k="vitrina_etiqueta">[ software en acción ]</span>
+          <h2 data-t="vitrina_titulo">Mira nuestros sistemas por dentro</h2>
+          <p data-t="vitrina_texto">Cambia de pestaña para ver cada software.</p>
+        </div>
+        <div class="browser" id="browser">
+          <div class="browser-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="btabs" id="btabs" role="tablist" aria-label="Software"></div>
+          </div>
+          <div class="browser-url" aria-hidden="true"><span class="lock">●</span> <span id="burl">arubit.app</span></div>
+          <div class="browser-body" id="bpanel" role="tabpanel">
+            <div class="bshot">
+              <button type="button" class="bshot-main" id="bshot-main" aria-label="Ampliar captura"><img id="bimg" alt=""><span class="ph" id="bph" hidden>[ ]</span></button>
+              <div class="bdots" id="bdots"></div>
+            </div>
+            <div class="binfo">
+              <div class="badges" id="bbadges"></div>
+              <h3 id="bname"></h3>
+              <p id="bsum"></p>
+              <ul class="blist" id="blist"></ul>
+              <div class="bactions">
+                <a class="btn" id="bmore" href="#">Ver todo el detalle →</a>
+                <a class="btn ghost" id="bwa" href="#">Me interesa</a>
               </div>
             </div>
           </div>
-          <div class="float f1"><span class="ok">✓</span> Factura 001-001-000000124<br><small>AUTORIZADA por el SRI</small></div>
-          <div class="float f2"><b>✦</b> IA local<br><small>tus datos no salen de Arubit</small></div>
         </div>
       </div>
     </section>
 
-    <!-- LOGOS / CONFIANZA -->
-    <section class="strip">
-      <div class="wrap strip-in">
-        <div><strong>SRI</strong><span>Comprobantes electrónicos válidos</span></div>
-        <div><strong>2 pasos</strong><span>Inicio de sesión protegido</span></div>
-        <div><strong>Multi-sucursal</strong><span>Puntos de emisión y matriz</span></div>
-        <div><strong>24/7</strong><span>En la nube, desde cualquier lugar</span></div>
-      </div>
-    </section>
-
-    <!-- FUNCIONES -->
-    <section class="sec" id="funciones">
+    <!-- CATÁLOGO -->
+    <section class="sec line" id="software">
       <div class="wrap">
         <div class="sec-head">
-          <span class="kicker">[ funciones ]</span>
-          <h2>Todo lo que tu negocio necesita para vender y facturar</h2>
-          <p>Desde la primera factura hasta el reporte de fin de mes. Activa solo los módulos que usas.</p>
+          <span class="kicker" data-k="catalogo_etiqueta">[ software ]</span>
+          <h2 data-t="catalogo_titulo">Nuestro software</h2>
+          <p data-t="catalogo_texto">Productos listos para usar, prototipos que ya puedes probar y lo que estamos construyendo.</p>
         </div>
-        <div class="cards">
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
-            <h3>Facturación electrónica</h3>
-            <p>Facturas, notas de crédito y cotizaciones firmadas y enviadas al SRI en segundos. El cliente recibe su RIDE y XML por correo.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></div>
-            <h3>Productos e inventario</h3>
-            <p>Stock actualizado con cada venta y compra. Alertas de productos por agotarse y control por bodega.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg></div>
-            <h3>Punto de venta y caja</h3>
-            <p>Vende rápido desde el mostrador, abre y cierra caja, y cuadra el efectivo al final del día sin hojas de cálculo.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.7 3 2.6 3.5 5.2"/></svg></div>
-            <h3>Clientes y cartera</h3>
-            <p>Historial de cada cliente, saldos pendientes, pagos registrados y quién te debe más, siempre a la vista.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
-            <h3>Compras y proveedores</h3>
-            <p>Registra tus compras, carga el inventario automáticamente y ten tus gastos listos para la declaración.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-            <h3>Reportes claros</h3>
-            <p>Ventas por día, mes, producto y vendedor. Exporta lo que tu contador necesita con un clic.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- IA -->
-    <section class="sec dark" id="ia">
-      <div class="wrap split">
-        <div>
-          <span class="kicker">[ asistente ia ]</span>
-          <h2>Pregúntale a tu negocio, como si hablaras con tu contador</h2>
-          <p class="lead-s">El Asistente IA de Arubit lee tus ventas, cobros e inventario y te responde en segundos, en español y con cifras reales.</p>
-          <ul class="checks">
-            <li><b>Corre en el servidor de Arubit.</b> Tus datos no se envían a servicios externos.</li>
-            <li><b>Responde con tus números.</b> Ventas, saldos, productos más vendidos y clientes que dejaron de comprar.</li>
-            <li><b>Te sugiere qué hacer.</b> A quién cobrar primero o qué producto reponer.</li>
-          </ul>
-        </div>
-        <div class="ia-demo" aria-label="Ejemplo de conversación con el Asistente IA">
-          <div class="ia-head"><span class="spark">✦</span><div><strong>Asistente Arubit</strong><small>responde con los datos de tu empresa</small></div></div>
-          <div class="ia-body">
-            <p class="q">¿Qué clientes me deben más y cuánto está vencido?</p>
-            <div class="a">
-              <p>Así está tu cartera:</p>
-              <ul><li>Saldo pendiente total: <b>$628,32</b></li><li>Vencido: <b>$0,00</b></li><li>Consumidor final debe <b>$628,32</b></li></ul>
-              <p>Te sugiero registrar los pagos en Facturas para mantener el saldo al día.</p>
-            </div>
-            <div class="sugs">
-              <button type="button">¿Qué producto se vende más?</button>
-              <button type="button">Compara este mes con el anterior</button>
-              <button type="button">¿Qué debo reponer?</button>
-            </div>
+        <div class="toolbar">
+          <label class="search">
+            <span class="sr-only">Buscar software</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Buscar por nombre, categoría o función…" autocomplete="off">
+          </label>
+          <div class="filters" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="chip on" data-filter="todos" aria-pressed="true">Todos <span data-count="todos"></span></button>
+            <button type="button" class="chip" data-filter="disponible" aria-pressed="false">Disponibles <span data-count="disponible"></span></button>
+            <button type="button" class="chip" data-filter="prototipo" aria-pressed="false">Prototipos <span data-count="prototipo"></span></button>
+            <button type="button" class="chip" data-filter="desarrollo" aria-pressed="false">En desarrollo <span data-count="desarrollo"></span></button>
           </div>
         </div>
+        <div class="catalog" id="catalog" aria-live="polite"><p class="empty">Cargando software…</p></div>
+        <noscript><p class="empty">Activa JavaScript para ver el catálogo.</p></noscript>
       </div>
     </section>
 
-    <!-- COMO FUNCIONA -->
-    <section class="sec">
+    <!-- OFERTAS -->
+    <section class="sec promos-sec" id="ofertas" hidden>
       <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">[ cómo empezar ]</span>
-          <h2>Empieza a facturar hoy mismo</h2>
+        <div class="sec-head left">
+          <span class="kicker" data-k="promos_etiqueta">[ promociones ]</span>
+          <h2 data-t="promos_titulo">Ofertas de este mes</h2>
         </div>
-        <ol class="steps">
-          <li><span>01</span><h3>Crea tu cuenta</h3><p>Te registramos con tu RUC y te damos acceso a tu panel en minutos.</p></li>
-          <li><span>02</span><h3>Sube tu firma electrónica</h3><p>Cargamos tu certificado y configuramos tus puntos de emisión contigo.</p></li>
-          <li><span>03</span><h3>Factura y vende</h3><p>Emite tu primera factura autorizada y deja que Arubit lleve las cuentas.</p></li>
+        <div class="promos" id="promos"></div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="sec line" id="servicios" hidden>
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="servicios_etiqueta">[ servicios ]</span>
+          <h2 data-t="servicios_titulo">Lo que hacemos por tu negocio</h2>
+          <p data-t="servicios_texto">Además de nuestros productos, construimos y cuidamos el software que tu empresa necesita.</p>
+        </div>
+        <div class="services" id="services"></div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ -->
+    <section class="sec" id="porque">
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="porque_etiqueta">[ por qué arubit ]</span>
+          <h2 data-t="porque_titulo">Software que se entiende y que funciona aquí.</h2>
+        </div>
+        <div class="why" id="why">
+          <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-11a7 7 0 0 1 14 0c0 6.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Hecho para Ecuador</h3><p>Pensado para el SRI, el RUC y la forma en que trabajan los negocios de aquí.</p></article>
+          <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Pruébalo antes</h3><p>Publicamos prototipos para que veas y opines antes de que salga la versión final.</p></article>
+          <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3>IA que sí sirve</h3><p>Asistentes que responden con los datos de tu empresa, en español y sin enviar tu información afuera.</p></article>
+          <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Seguro por diseño</h3><p>Verificación en 2 pasos, permisos por usuario y respaldos de la información.</p></article>
+          <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 15 3 3-3 3"/></svg></div><h3>Crece contigo</h3><p>Empiezas con lo que necesitas y activas más módulos cuando tu negocio crece.</p></article>
+          <article class="reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div><h3>Soporte cercano</h3><p>Hablas con quien hizo el sistema, por WhatsApp y en tu idioma.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTORES -->
+    <section class="sec line" id="sectores">
+      <div class="wrap sectors-in">
+        <div class="sec-head left">
+          <span class="kicker" data-k="sectores_etiqueta">[ sectores ]</span>
+          <h2 data-t="sectores_titulo">Para negocios de todo tipo</h2>
+          <p data-t="sectores_texto">Si tu caso no está en la lista, lo construimos a la medida.</p>
+        </div>
+        <ul class="sectors" id="sectors">
+          <li>Comercio y tiendas</li><li>Restaurantes y cafeterías</li><li>Ferreterías y distribuidoras</li><li>Salud y consultorios</li>
+          <li>Educación</li><li>Proveedores de internet</li><li>Servicios profesionales</li><li>Transporte y logística</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LO QUE VIENE -->
+    <section class="sec" id="roadmap" hidden>
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="roadmap_etiqueta">[ lo que viene ]</span>
+          <h2 data-t="roadmap_titulo">En el laboratorio</h2>
+          <p data-t="roadmap_texto">Prototipos y sistemas que estamos construyendo. Escríbenos si quieres probarlos primero.</p>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="sec line" id="proceso">
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="proceso_etiqueta">[ proceso ]</span>
+          <h2 data-t="proceso_titulo">Cómo trabajamos un proyecto a la medida</h2>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="reveal"><span>01</span><h3>Escuchamos</h3><p>Entendemos tu negocio y lo que necesitas resolver.</p></li>
+          <li class="reveal"><span>02</span><h3>Prototipo</h3><p>Te mostramos un prototipo para que lo pruebes antes de construir.</p></li>
+          <li class="reveal"><span>03</span><h3>Desarrollo</h3><p>Construimos por etapas y ves avances reales cada semana.</p></li>
+          <li class="reveal"><span>04</span><h3>Entrega y soporte</h3><p>Lo ponemos en marcha, capacitamos a tu equipo y damos soporte.</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- SEGURIDAD -->
-    <section class="sec soft" id="seguridad">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">[ seguridad ]</span>
-          <h2>Tu información, protegida</h2>
-          <p>Pensado para que solo tú y tu equipo vean los datos de tu empresa.</p>
-        </div>
-        <div class="cards three">
-          <article class="card flat"><h3>Verificación en 2 pasos</h3><p>Al ingresar se pide un código de tu app de autenticación, con códigos de recuperación por si cambias de celular.</p></article>
-          <article class="card flat"><h3>Usuarios y permisos</h3><p>Cada empleado con su propio usuario y acceso solo a lo que necesita: caja, ventas o administración.</p></article>
-          <article class="card flat"><h3>Alertas del SRI</h3><p>Te avisamos cuando tu firma electrónica está por vencer o un comprobante necesita atención.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLANES -->
-    <section class="sec" id="planes">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">[ planes ]</span>
-          <h2>Un plan para cada tamaño de negocio</h2>
-          <p>Pago mensual, sin contratos largos. Escríbenos y te armamos el plan justo para ti.</p>
-        </div>
-        <div class="plans">
-          <article class="plan">
-            <h3>Emprende</h3>
-            <p class="for">Para empezar a facturar electrónicamente.</p>
-            <div class="price">Consultar</div>
-            <ul><li>Facturas y notas de crédito</li><li>Clientes y productos</li><li>Reportes básicos</li><li>1 usuario</li></ul>
-            <a href="#contacto" class="btn ghost block" data-plan="Emprende">Lo quiero</a>
-          </article>
-          <article class="plan featured">
-            <span class="tag">Más elegido</span>
-            <h3>Negocio</h3>
-            <p class="for">Para tiendas y locales con mostrador.</p>
-            <div class="price">Consultar</div>
-            <ul><li>Todo lo de Emprende</li><li>Inventario y compras</li><li>Punto de venta y caja</li><li>Cotizaciones</li><li>Hasta 5 usuarios</li></ul>
-            <a href="#contacto" class="btn block" data-plan="Negocio">Lo quiero</a>
-          </article>
-          <article class="plan">
-            <h3>Empresa</h3>
-            <p class="for">Para varias sucursales y equipos.</p>
-            <div class="price">Consultar</div>
-            <ul><li>Todo lo de Negocio</li><li>Asistente IA</li><li>Varias sucursales</li><li>Usuarios ilimitados</li><li>Soporte prioritario</li></ul>
-            <a href="#contacto" class="btn ghost block" data-plan="Empresa">Lo quiero</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="sec soft" id="preguntas">
+    <!-- PREGUNTAS -->
+    <section class="sec" id="preguntas">
       <div class="wrap narrow">
         <div class="sec-head">
-          <span class="kicker">[ preguntas ]</span>
-          <h2>Preguntas frecuentes</h2>
+          <span class="kicker" data-k="preguntas_etiqueta">[ preguntas ]</span>
+          <h2 data-t="preguntas_titulo">Preguntas frecuentes</h2>
         </div>
-        <div class="faq">
-          <details><summary>¿Necesito firma electrónica?</summary><p>Sí, el SRI la exige para emitir comprobantes electrónicos. Si aún no la tienes, te orientamos para obtenerla y la configuramos contigo.</p></details>
-          <details><summary>¿Puedo usarlo desde el celular?</summary><p>Sí. Arubit funciona en el navegador de tu PC, tablet o celular, sin instalar nada.</p></details>
-          <details><summary>¿La IA ve los datos de otras empresas?</summary><p>No. El asistente solo responde con la información de tu empresa y corre en el servidor de Arubit, sin enviar tus datos a servicios externos.</p></details>
-          <details><summary>¿Qué pasa si dejo de pagar?</summary><p>Te avisamos antes de que termine tu mes. Tus facturas y datos se conservan y puedes reactivar tu cuenta cuando quieras.</p></details>
-          <details><summary>¿Puedo cambiar de plan?</summary><p>Sí, puedes subir o bajar de plan en cualquier momento y se aplica desde tu siguiente mes.</p></details>
+        <div class="faq" id="faq">
+          <details><summary>¿Qué diferencia hay entre «Disponible», «Prototipo» y «En desarrollo»?</summary><p>Disponible es un sistema listo para usar hoy. Prototipo es una versión que ya puedes ver y probar, pero todavía estamos mejorando. En desarrollo es algo que estamos construyendo y que pronto mostraremos.</p></details>
+          <details><summary>¿Puedo probar un prototipo?</summary><p>Sí. Abre el software que te interesa y pulsa «Me interesa» o «Probar demo». Te damos acceso y nos ayudas con tu opinión.</p></details>
+          <details><summary>¿Hacen sistemas a la medida?</summary><p>Sí. Cuéntanos qué necesitas por WhatsApp y te preparamos una propuesta con un prototipo para que lo veas antes de empezar.</p></details>
+          <details><summary>¿Necesito instalar algo?</summary><p>La mayoría de nuestros sistemas funcionan en el navegador de tu PC, tablet o celular, sin instalar nada.</p></details>
+          <details><summary>¿Dónde están mis datos?</summary><p>En servidores que administramos nosotros, con respaldos. No vendemos ni compartimos la información de tu empresa.</p></details>
         </div>
+      </div>
+    </section>
+
+    <!-- DESCARGAS -->
+    <section class="sec line" id="descargas" hidden>
+      <div class="wrap">
+        <div class="sec-head left">
+          <span class="kicker" data-k="documentos_etiqueta">[ descargas ]</span>
+          <h2 data-t="documentos_titulo">Catálogos y fichas</h2>
+          <p data-t="documentos_texto">Descarga la información de nuestros sistemas en PDF.</p>
+        </div>
+        <div class="docs" id="docs"></div>
       </div>
     </section>
 
@@ -259,32 +252,50 @@
     <section class="sec cta" id="contacto">
       <div class="wrap cta-in">
         <div>
-          <span class="kicker">[ contacto ]</span>
-          <h2>Pide tu demo gratis</h2>
-          <p>Déjanos tus datos y te escribimos por WhatsApp para mostrarte Arubit con tu propio negocio.</p>
+          <span class="kicker" data-k="contacto_etiqueta">[ contacto ]</span>
+          <h2 data-t="contacto_titulo">¿Tienes una idea o necesitas un sistema?</h2>
+          <p data-t="contacto_texto">Cuéntanos y te respondemos por WhatsApp.</p>
+          <ul class="contact-list">
+            <li data-c-wrap hidden><span class="ci">@</span><a id="c-mail" href="#"><span data-c="correo"></span></a></li>
+            <li data-c-wrap hidden><span class="ci">☎</span><span data-c="telefono"></span></li>
+            <li data-c-wrap hidden><span class="ci">⌖</span><span data-c="direccion"></span></li>
+            <li data-c-wrap><span class="ci">◎</span><span data-c="ciudad">Sucúa, Ecuador</span></li>
+            <li data-c-wrap hidden><span class="ci">◷</span><span data-c="horario"></span></li>
+          </ul>
         </div>
         <form class="form" id="lead">
           <label>Nombre<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
-          <label>Negocio<input name="negocio" required placeholder="Nombre de tu negocio"></label>
-          <label>Plan de interés
-            <select name="plan"><option>Emprende</option><option selected>Negocio</option><option>Empresa</option><option>Aún no sé</option></select>
+          <label>Me interesa
+            <select name="interes" id="interes"><option>Un software a la medida</option></select>
           </label>
-          <button class="btn lg block" type="submit">Escribir por WhatsApp</button>
-          <small>Se abrirá WhatsApp con tu mensaje listo para enviar.</small>
+          <label>Mensaje (opcional)<textarea name="mensaje" rows="3" placeholder="Cuéntanos brevemente"></textarea></label>
+          <button class="btn lg block" type="submit" data-t="contacto_boton">Escribir por WhatsApp →</button>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap foot-in">
-      <a href="#top" class="brand"><span class="logo"><span class="br">[</span><span class="bit"></span><span class="br">]</span></span><span class="brand-name">arubit</span></a>
-      <p>Sistema de facturación electrónica · Ecuador</p>
-      <p class="muted">Un producto de Arulink · © <span id="y"></span></p>
+    <div class="wrap foot-grid">
+      <div>
+        <a href="#top" class="brand"><span class="logo" aria-hidden="true"><b>[</b><i></i><b>]</b></span><span class="brand-name">arubit</span></a>
+        <p><span data-t="pie_descripcion">Desarrollo de software</span> · <span data-c="ciudad">Sucúa, Ecuador</span></p>
+        <div class="social" id="social" hidden></div>
+      </div>
+      <nav aria-label="Pie de página"><a href="#software">Software</a><a href="#porque">Por qué Arubit</a><a href="#roadmap">Lo que viene</a><a href="#contacto">Contacto</a><a href="#" data-app hidden>Ingresar al sistema</a></nav>
+      <p class="muted">© <span data-year></span> Arubit</p>
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
+  <dialog class="lightbox" id="lightbox" aria-label="Capturas">
+    <img alt="">
+    <button type="button" class="lb-btn prev" data-lb="prev" aria-label="Anterior">‹</button>
+    <button type="button" class="lb-btn next" data-lb="next" aria-label="Siguiente">›</button>
+    <button type="button" class="lb-btn close" data-lb="close" aria-label="Cerrar">×</button>
+    <span class="lb-count"></span>
+  </dialog>
+
+  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

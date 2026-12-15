@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software · Arubit</title>
+  <meta name="description" content="Detalle del software de Arubit: funciones, capturas, demo y precios.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="product-page">
+  <div class="promo-bar" id="promo-bar" hidden></div>
+  <header class="nav" id="top">
+    <div class="wrap nav-in">
+      <a href="index.html" class="brand" aria-label="Arubit, inicio">
+        <span class="logo" aria-hidden="true"><b>[</b><i></i><b>]</b></span><span class="brand-name">arubit</span>
+      </a>
+      <nav class="links" id="menu" aria-label="Principal">
+        <a href="index.html#software">/software</a>
+        <a href="index.html#porque">/por-qué</a>
+        <a href="index.html#contacto">/contacto</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#" class="btn sm" id="nav-wa">Me interesa →</a>
+        <button class="burger" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="product">
+    <div class="wrap crumbs"><a href="index.html#software">← Todo el software</a></div>
+
+    <section class="p-hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap p-hero-in">
+        <div class="p-copy">
+          <div class="badges" id="p-badges"></div>
+          <p class="cat" id="p-cat"></p>
+          <h1 id="p-name">Cargando…</h1>
+          <p class="lead" id="p-sum"></p>
+          <div class="plats big" id="p-plats"></div>
+          <div class="hero-ctas left" id="p-ctas"></div>
+          <p class="p-price" id="p-price" hidden></p>
+          <a class="p-promo" id="p-promo" hidden></a>
+        </div>
+        <div class="p-gallery">
+          <button type="button" class="p-main" id="p-main" aria-label="Ampliar captura"><img id="p-img" alt=""><span class="zoom" aria-hidden="true">⤢ ampliar</span></button>
+          <div class="thumbs" id="p-thumbs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec line" id="p-about-sec" hidden>
+      <div class="wrap p-about">
+        <div>
+          <span class="kicker">[ qué es ]</span>
+          <h2>Sobre este software</h2>
+          <p id="p-desc" class="p-desc"></p>
+        </div>
+        <aside class="p-who" id="p-who-box" hidden>
+          <span class="kicker">[ para quién ]</span>
+          <p id="p-who"></p>
+          <div class="tech" id="p-tech"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec" id="p-ben-sec" hidden>
+      <div class="wrap">
+        <div class="sec-head left"><span class="kicker">[ beneficios ]</span><h2>Lo que ganas</h2></div>
+        <div class="why" id="p-ben"></div>
+      </div>
+    </section>
+
+    <section class="sec line" id="p-func-sec" hidden>
+      <div class="wrap">
+        <div class="sec-head left"><span class="kicker">[ funciones ]</span><h2>Todo lo que incluye</h2></div>
+        <ul class="func-grid" id="p-funcs"></ul>
+      </div>
+    </section>
+
+    <section class="sec" id="p-video-sec" hidden>
+      <div class="wrap">
+        <div class="sec-head left"><span class="kicker">[ video ]</span><h2>Míralo en acción</h2></div>
+        <div class="video" id="p-video"></div>
+      </div>
+    </section>
+
+    <section class="sec line" id="p-faq-sec" hidden>
+      <div class="wrap narrow">
+        <div class="sec-head"><span class="kicker">[ preguntas ]</span><h2>Preguntas frecuentes</h2></div>
+        <div class="faq" id="p-faq"></div>
+      </div>
+    </section>
+
+    <section class="sec cta">
+      <div class="wrap cta-band">
+        <div>
+          <h2 id="cta-title">¿Te interesa?</h2>
+          <p id="cta-text">Escríbenos y te mostramos cómo funciona con tu propio negocio.</p>
+        </div>
+        <div class="hero-ctas" id="cta-actions"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="p-rel-sec" hidden>
+      <div class="wrap">
+        <div class="sec-head left"><span class="kicker">[ más software ]</span><h2>También te puede interesar</h2></div>
+        <div class="catalog" id="p-rel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a href="index.html" class="brand"><span class="logo" aria-hidden="true"><b>[</b><i></i><b>]</b></span><span class="brand-name">arubit</span></a>
+        <p><span data-t="pie_descripcion">Desarrollo de software</span> · <span data-c="ciudad">Sucúa, Ecuador</span></p>
+        <div class="social" id="social" hidden></div>
+      </div>
+      <nav aria-label="Pie de página"><a href="index.html#software">Software</a><a href="index.html#porque">Por qué Arubit</a><a href="index.html#contacto">Contacto</a><a href="#" data-app hidden>Ingresar al sistema</a></nav>
+      <p class="muted">© <span data-year></span> Arubit</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Capturas">
+    <img alt="">
+    <button type="button" class="lb-btn prev" data-lb="prev" aria-label="Anterior">‹</button>
+    <button type="button" class="lb-btn next" data-lb="next" aria-label="Siguiente">›</button>
+    <button type="button" class="lb-btn close" data-lb="close" aria-label="Cerrar">×</button>
+    <span class="lb-count"></span>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/producto.js"></script>
+</body>
+</html>

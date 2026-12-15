@@ -1,0 +1,14 @@
+{
+  "name": "arubit-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio de Arubit con catálogo de software y panel administrativo local.",
+  "engines": { "node": ">=24.7" },
+  "scripts": {
+    "start": "node server/public-server.js",
+    "public": "node server/public-server.js",
+    "admin": "node server/admin-server.js",
+    "admin:create": "node server/create-admin.js",
+    "admin:reset": "node server/reset-password.js"
+  }
+}
