@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "id": "arubit-facturacion",
+      "nombre": "Arubit Facturación",
+      "categoria": "Facturación y ventas",
+      "estado": "disponible",
+      "resumen": "Facturación electrónica autorizada por el SRI con inventario, punto de venta, caja y un asistente de IA.",
+      "descripcion": "Sistema en la nube para negocios de Ecuador. Emite facturas, notas de crédito y cotizaciones firmadas y enviadas al SRI, controla el inventario con cada venta y compra, abre y cierra caja, y responde preguntas sobre tus ventas y cobros con un asistente de IA que corre en nuestro propio servidor.",
+      "funciones": [
+        "Facturas, notas de crédito y cotizaciones electrónicas",
+        "Inventario, compras y proveedores",
+        "Punto de venta y caja",
+        "Clientes, cartera y reportes",
+        "Asistente IA con los datos de tu empresa",
+        "Inicio de sesión en 2 pasos"
+      ],
+      "imagen": "/assets/img/facturacion-asistente-ia.jpg",
+      "galeria": [
+        "/assets/img/facturacion-panel.jpg",
+        "/assets/img/facturacion-cobros.jpg",
+        "/assets/img/facturacion-celular.jpg"
+      ],
+      "demoUrl": "",
+      "videoUrl": "",
+      "documento": "",
+      "precio": "",
+      "destacado": true,
+      "publicado": true,
+      "actualizado": "2026-12-14"
+    }
+  ]
+}
